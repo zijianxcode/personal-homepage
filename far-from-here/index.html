@@ -9,9 +9,9 @@
     <meta property="og:title" content="Far From Here — 3D / 2D Music Study" />
     <meta property="og:image" content="https://bananabox.plus/Assets/img/far-from-here-cover.png" />
     <link rel="icon" type="image/svg+xml" href="/far-from-here/assets/icons/champloo/far-from-here.svg" />
-    <script type="module" crossorigin src="/far-from-here/assets/index-DTGhz6-C.js"></script>
+    <script type="module" crossorigin src="/far-from-here/assets/index-jVweztBr.js"></script>
     <link rel="modulepreload" crossorigin href="/far-from-here/assets/three-BhaUzKK4.js">
-    <link rel="stylesheet" crossorigin href="/far-from-here/assets/index-B1kl2TIH.css">
+    <link rel="stylesheet" crossorigin href="/far-from-here/assets/index-BkeNVVq3.css">
   </head>
   <body>
     <div id="app">
@@ -41,18 +41,31 @@
         </div>
       </section>
       <section class="performance-panel" aria-label="采样打击垫">
-        <div class="audio-controls">
-          <button id="arm" disabled>准备声音</button>
-          <div class="playback-mode" role="group" aria-label="采样播放方式">
-            <button id="chop-mono" type="button" aria-pressed="true" title="新采样替换上一段；切回时保留最近触发的一段">互切</button><button id="chop-poly" type="button" aria-pressed="false" title="最多四段采样同时播放；再次触发同一采样会从头播放">叠加</button>
+        <div>
+          <div class="audio-controls">
+            <button id="arm" disabled>准备声音</button>
+            <button id="midi-connect" type="button" aria-describedby="midi-status" disabled>连接 MIDI</button>
+            <div class="playback-mode" role="group" aria-label="采样播放方式">
+              <button id="chop-mono" type="button" aria-pressed="true" title="新切片替换上一段，伴奏和鼓继续播放">互切</button><button id="chop-poly" type="button" aria-pressed="false" title="最多四段切片同时播放；再次触发同一切片会从头播放">叠加</button>
+            </div>
+            <button id="mix-clear" disabled>停止</button>
+            <label class="volume-control"><span>音量</span><input id="volume" type="range" min="0" max="100" value="72" aria-label="总音量" /></label>
+            <span id="audio-status" class="sr-only" role="status" aria-live="polite">声音尚未准备</span>
           </div>
-          <button id="mix-clear" disabled>停止</button>
-          <label class="volume-control"><span>音量</span><input id="volume" type="range" min="0" max="100" value="72" aria-label="总音量" /></label>
-          <span id="audio-status" class="sr-only" role="status" aria-live="polite">声音尚未准备</span>
+          <p id="midi-status" role="status" hidden></p>
+          <div id="midi-settings" class="midi-velocity-controls" hidden>
+            <label for="midi-velocity-response">鼓垫力度</label>
+            <select id="midi-velocity-response">
+              <option value="enhanced">轻击增强</option>
+              <option value="standard">标准力度</option>
+              <option value="fixed">固定音量</option>
+            </select>
+            <button id="midi-rebind" type="button">重新绑定</button>
+          </div>
         </div>
         <div class="pad-layout">
           <nav id="artworks" class="artworks" aria-label="九个原曲采样与独立搓碟">
-            <button class="artwork" type="button" data-pad-index="1" aria-pressed="false" aria-label="采样 1" disabled><img src="/far-from-here/assets/icons/champloo/edge-of-the-dark.svg" alt="" width="96" height="96" draggable="false" fetchpriority="high"><span class="pad-progress" aria-hidden="true"></span><span class="pad-caption"><kbd class="pad-key" aria-hidden="true">W</kbd></span></button>
+            <button class="artwork" type="button" data-pad-index="1" aria-pressed="false" aria-label="去鼓伴奏 · 95 BPM" disabled><img src="/far-from-here/assets/icons/champloo/edge-of-the-dark.svg" alt="" width="96" height="96" draggable="false" fetchpriority="high"><span class="pad-progress" aria-hidden="true"></span><span class="pad-caption"><kbd class="pad-key" aria-hidden="true">W</kbd></span></button>
             <button class="artwork" type="button" data-pad-index="2" aria-pressed="false" aria-label="采样 2" disabled><img src="/far-from-here/assets/icons/champloo/colors.svg" alt="" width="96" height="96" draggable="false"><span class="pad-progress" aria-hidden="true"></span><span class="pad-caption"><kbd class="pad-key" aria-hidden="true">↑</kbd></span></button>
             <button class="artwork" type="button" data-pad-index="3" aria-pressed="false" aria-label="采样 3" disabled><img src="/far-from-here/assets/icons/champloo/light-that-shines-through.svg" alt="" width="96" height="96" draggable="false"><span class="pad-progress" aria-hidden="true"></span><span class="pad-caption"><kbd class="pad-key" aria-hidden="true">Enter</kbd></span></button>
             <button class="artwork" type="button" data-pad-index="4" aria-pressed="false" aria-label="采样 4" disabled><img src="/far-from-here/assets/icons/champloo/closer-to-you.svg" alt="" width="96" height="96" draggable="false"><span class="pad-progress" aria-hidden="true"></span><span class="pad-caption"><kbd class="pad-key" aria-hidden="true">A</kbd></span></button>
@@ -67,6 +80,12 @@
             <h2 id="drum-title">DRUMS</h2>
             <div id="drum-pads" class="drum-pads" role="group" aria-label="独立鼓组"></div>
           </section>
+          <div id="midi-pad-grid" class="midi-pad-grid" role="group" aria-label="SMC-PAD 演奏区" hidden>
+            <button id="midi-stop" class="midi-stop-pad" type="button" disabled>
+              <span class="midi-stop-icon" aria-hidden="true"></span>
+              <span>停止</span><kbd class="pad-key">PAD 16</kbd>
+            </button>
+          </div>
         </div>
         <footer class="footer-note">
           <span>图形参考：Emmit Fenn</span><span>音乐采样：Luv(sic) Part 3 — Nujabes feat. Shing02</span>
