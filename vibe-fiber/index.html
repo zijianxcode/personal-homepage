@@ -8,8 +8,52 @@
   <meta name="description" content="在织物上输入文字、导入图案，体验针织与机织动画，自定义纱线、材质和面板布局。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2322221d'/%3E%3Cpath d='M12 15Q18 40 32 50Q46 40 52 15' fill='none' stroke='%23ddd6c8' stroke-width='8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=20261011-colors1">
+  <link rel="stylesheet" href="chart.css?v=1213b">
 </head>
 <body>
+  <nav id="view-switch" aria-label="工作区">
+    <button aria-pressed="true" id="view-fiber">织字</button>
+    <button aria-pressed="false" id="view-chart">织图</button>
+  </nav>
+  <section id="chart" aria-label="织图" hidden>
+    <header class="chart-bar">
+      <button id="chart-size" aria-haspopup="dialog"></button>
+      <output id="chart-total"></output>
+      <div class="chart-actions">
+        <button id="chart-source">从画布导入</button>
+        <button id="chart-download">下载织图</button>
+      </div>
+    </header>
+    <div class="knit-view"><canvas id="knit-sample" aria-label="针织成品预览"></canvas></div>
+    <div class="chart-tools">
+      <div id="chart-yarns" role="group" aria-label="选色和各色针数"></div>
+      <div class="chart-ops">
+        <label title="修改选中颜色" class="chart-ink"><input type="color" id="chart-ink" aria-label="修改选中颜色"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg></label>
+        <button id="chart-undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg></button>
+        <button id="chart-redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M20 11H10q-7 0-7 8"/></svg></button>
+        <button id="chart-clear">清空</button>
+      </div>
+    </div>
+    <div class="chart-area">
+      <div class="chart-scroll">
+        <div class="chart-paper">
+          <canvas id="chart-grid" tabindex="0" aria-label="逐针绘制，方向键移动，空格上色，删除键恢复底色"></canvas>
+          <div id="chart-cursor" hidden></div>
+        </div>
+      </div>
+      <div class="chart-zoom"><button id="chart-pan" aria-pressed="false">移动</button><button id="chart-minus" aria-label="缩小">−</button><button id="chart-fit">适应</button><button id="chart-plus" aria-label="放大">+</button></div>
+      <output id="chart-position"></output>
+    </div>
+    <dialog id="chart-dialog" aria-label="织片尺寸">
+      <form id="chart-form">
+        <div class="chart-pair"><span>花样</span><label><input name="cols" aria-label="花样针数" type="number" min="1" max="200" required>针</label><label><input name="rows" aria-label="花样行数" type="number" min="1" max="200" required>行</label></div>
+        <div class="chart-pair"><span>每 10 cm</span><label><input name="stitches" aria-label="每十厘米针数" type="number" min="1" max="100" required>针</label><label><input name="lines" aria-label="每十厘米行数" type="number" min="1" max="100" required>行</label></div>
+        <div class="chart-pair"><span>重复</span><label>横<input name="across" aria-label="横向重复" type="number" min="1" max="8" required></label><label>纵<input name="down" aria-label="纵向重复" type="number" min="1" max="8" required></label></div>
+        <output id="chart-estimate"></output>
+        <footer><button id="chart-cancel" type="button">取消</button><button type="submit">应用</button></footer>
+      </form>
+    </dialog>
+  </section>
   <a class="visual-coding-back" href="/visual-coding.html" aria-label="返回 Visual Coding 作品列表">← VISUAL CODING</a>
   <main id="workspace" aria-label="Knitted text workspace">
     <canvas id="cloth" aria-label="Click and type to knit. Scroll to zoom; drag to pan." tabindex="0"></canvas>
@@ -101,5 +145,6 @@ Fiber</textarea>
     <p id="layout-help" class="sr-only">拖动面板标题移动，拖动右下角调整大小。聚焦移动或缩放控件后，方向键微调，Shift 加速。</p>
   </main>
   <script src="pattern-algorithms.js"></script><script src="image-pattern.js"></script><script src="surface-presets.js"></script><script src="weave-process.js?v=20261006-sequence5"></script><script src="motifs.js"></script><script src="renderer.js?v=20261011-colors1"></script><script src="panel-layout.js"></script><script src="app.js?v=20261011-colors1"></script>
+  <script src="chart-model.js?v=1213b"></script><script src="chart.js?v=1213b"></script>
 </body>
 </html>

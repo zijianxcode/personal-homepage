@@ -1,0 +1,101 @@
+#view-switch{position:fixed;z-index:900;top:calc(6px + env(safe-area-inset-top,0px));left:24px;display:flex;align-items:center;height:44px;gap:2px}
+#view-switch button,#chart button,.chart-ink{background:transparent;color:#56584e;border-radius:6px;height:44px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;cursor:pointer}
+#view-switch button[aria-pressed=true],#chart button[type=submit],#chart-download{background:#2d3029;color:#fffdf5}
+#view-switch button{height:34px}
+#view-switch button:focus-visible,#chart :focus-visible,.chart-ink:focus-within{outline:2px solid #a24c31;outline-offset:-2px}
+#chart{position:fixed;inset:calc(56px + env(safe-area-inset-top,0px)) 24px max(16px,env(safe-area-inset-bottom,0px));display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.1fr);color:#34362f;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid #deded5;border-radius:16px;background:#fff;overflow:hidden}
+.chart-bar,.chart-actions,.chart-tools,#chart-yarns,.chart-ops,.chart-zoom,.chart-pair,#chart footer{display:flex;align-items:center}
+.chart-bar{padding:6px 16px;gap:12px}
+#chart-size{font-weight:600;color:#272921;padding:0 8px;gap:10px}
+#chart-size::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+#chart-total{color:#66695f}
+.chart-actions{margin-left:auto;gap:6px}
+#chart .chart-actions #chart-download{background:#30342c;color:#fff}
+.knit-view{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;background:radial-gradient(ellipse,#f6f5ef,#efeee7);box-shadow:inset 0 1px #e6e5dd}
+#knit-sample{filter:drop-shadow(0 3px 3px #37332133)}
+.chart-tools{justify-content:center;gap:14px;padding:5px 8px;border-block:1px solid #e5e5dc}
+#chart-yarns{gap:4px;overflow-x:auto;scrollbar-width:thin;min-width:0}
+#chart-yarns button{gap:7px;padding:0 10px;flex-shrink:0;font-size:12px}
+#chart-yarns i{width:23px;height:23px;background:var(--ink);border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+#chart-yarns button[aria-pressed=true]{color:#252720;background:#f1f1ea}
+#chart-yarns button[aria-pressed=true] i{outline:1.5px solid #363930;outline-offset:2px}
+.chart-ops{padding-left:12px;position:relative}
+.chart-ops::before{content:'';position:absolute;left:0;background:#dbdcd3;height:20px;width:1px}
+.chart-ops button,.chart-ink{min-width:44px;padding:0 8px!important;position:relative}
+.chart-ink input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#chart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+#chart button:disabled{cursor:default;opacity:.32}
+#chart button:hover:not(:disabled),.chart-ink:hover{background-color:#edeee6}
+.chart-area{position:relative;min-height:0}
+.chart-scroll{position:absolute;inset:0;overflow:auto;display:flex;padding:12px 16px 18px;scrollbar-width:thin}
+.chart-paper{margin:auto;flex:none;position:relative}
+#chart-grid{display:block;touch-action:none;cursor:crosshair}
+#chart-cursor{pointer-events:none;position:absolute;outline:2px solid white;box-shadow:0 0 0 3px #292a22;z-index:1}
+.chart-zoom,#chart-position{position:absolute;bottom:10px;right:12px;background:#fffffff5;border-radius:8px;box-shadow:0 0 0 1px #dfdfd6}
+#chart-position{left:12px;right:auto;padding:8px 12px;pointer-events:none}
+#chart-position:empty{display:none}
+#chart .chart-zoom button{font-size:18px;padding:0 10px;height:36px;min-width:34px}
+#chart #chart-fit{font-size:12px}
+#chart-dialog{color:inherit;border:1px solid #dfdfd5;padding:20px;border-radius:15px;box-shadow:0 18px 64px #25231c26;max-width:96vw}
+#chart-dialog::backdrop{background:#2627214d}
+.chart-pair{justify-content:space-between;gap:12px;margin-bottom:14px}
+.chart-pair span{width:76px}
+.chart-pair label{display:flex;gap:6px;align-items:center}
+.chart-pair input{width:60px;height:40px;border:1px solid #dbdbd2;border-radius:6px;padding:0 4px;text-align:center;font-size:16px;color:inherit}
+#chart-estimate{display:block;min-height:24px;margin:20px 0;text-align:center}
+#chart footer{justify-content:flex-end;gap:8px}
+#chart footer button{flex:1}
+@media(max-width:850px){
+ #chart{inset-inline:10px;bottom:max(10px,env(safe-area-inset-bottom,0px))}
+ #view-switch{left:10px}
+ .chart-bar{padding:4px 6px;gap:4px}
+ .chart-tools{flex-wrap:wrap;gap:0;padding:2px 4px}
+ #chart-yarns{max-width:100%}
+ #chart-yarns button{gap:5px;padding:0 7px}
+ .chart-ops{padding:0}
+ .chart-ops::before{display:none}
+ .chart-scroll{padding:8px 6px 54px}
+ #chart .chart-zoom button{min-width:40px;height:42px}
+}
+@media(max-width:560px){
+ #view-switch button{padding:0 10px}
+ .chart-bar{display:grid;grid-template-columns:auto 1fr;font-size:12px}
+ .chart-actions{grid-column:1/-1;margin:0;justify-content:space-between}
+ #chart .chart-bar button{font-size:12px;padding:0 8px}
+ #chart-total{text-align:right;padding-right:6px}
+ .chart-pair{gap:6px}
+ .chart-ops{flex-basis:100%;justify-content:center}
+ #chart-undo,#chart-redo,.chart-ink{width:56px}
+ #chart-dialog{padding:15px}
+}
+@media(max-width:500px){
+ #reset-layout{left:113px}
+ .visual-coding-back{font-size:10px;letter-spacing:1px}
+}
+@media(max-height:550px){
+ #chart{overflow-y:auto;grid-template-rows:auto 180px auto 260px}
+}
+#workspace.chart-away{visibility:hidden;pointer-events:none}
+#chart-yarns i{display:grid;place-items:center;font:11px ui-monospace,monospace}
+#chart-grid.panning{cursor:grab}
+#chart-grid.panning:active{cursor:grabbing}
+#chart #chart-pan{font-size:12px}
+#chart #chart-pan[aria-pressed=true]{background:#30342c;color:#fff}
+#chart #chart-size{white-space:normal;text-align:left}
+#chart-size::after{flex:none}
+#chart-total{overflow-wrap:anywhere}
+#chart button[type=submit]:hover{background:#464b40}
+.chart-scroll{padding-bottom:54px}
+@media(min-width:851px){
+ .chart-scroll{padding-bottom:18px}
+ .chart-scroll:has(.chart-paper.wide){padding-bottom:54px}
+}
+@media(max-width:560px){
+ .chart-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #chart-size{justify-self:start}
+ #chart-total{font-size:11px}
+ #chart .chart-zoom button{height:44px}
+ #view-switch button{height:40px}
+ #chart-position{font-size:11px;padding:6px;left:5px}
+ .chart-zoom{right:5px}
+}
