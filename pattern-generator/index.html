@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make repeating patterns from shapes and type. Animate, tile, and export your compositions in your browser.">
+  <link rel="canonical" href="https://bananabox.plus/pattern-generator/">
+  <link rel="stylesheet" href="./studio-v1.css">
+  <script src="./studio-v1.js" type="module"></script>
+  <title>ZJ Pattern Studio</title>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="./">ZJ<span>Pattern Studio</span></a>
+    <div class="top-actions"><button id="language" type="button" aria-label="切换至简体中文">中文</button><a href="/visual-coding.html">← Visual Coding</a></div>
+  </header>
+  <main class="studio">
+    <aside class="editor">
+      <nav id="tabs" class="tabs" aria-label="Editor"></nav>
+      <div id="controls"></div>
+    </aside>
+    <section class="workspace" aria-label="Pattern preview">
+      <div class="workspace-top"><span id="dimensions"></span><div class="tool-row"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button><button id="repeat" type="button" aria-pressed="false">3 × 3</button></div></div>
+      <div class="canvas-well"><canvas id="art" role="img" aria-label="Generated pattern"></canvas></div>
+      <div class="transport"><button id="play" type="button"></button><input id="time" type="range" min="0" max="8" step=".01" value="0" aria-label="Playhead"><output id="clock"></output></div>
+      <button id="open-export" class="primary export-button" type="button">Export</button>
+    </section>
+  </main>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <form id="export-form">
+      <header><h1 id="export-title">Export</h1><button id="close-export" type="button" aria-label="Close">×</button></header>
+      <div id="export-fields"></div>
+      <p id="export-status" role="status"></p>
+      <button class="primary" id="download" type="submit">Download</button>
+    </form>
+  </dialog>
+  <input type="file" id="open-file" accept="application/json,.json" hidden>
+  <input type="file" id="font-file" accept=".otf,.ttf,.woff,.woff2" hidden>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
