@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+  --ink: #141414;
+  --muted: #585858;
+  --panel: #f1f1f1;
+  --surface: #fff;
+  --edge: #d9d9d9;
+  --well: #141414;
+  --well-control: #262626;
+  font: 14px/1.4 system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--panel); }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+button, select { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:where(button, a, input, select, textarea):focus-visible { outline: 2px solid #626262; outline-offset: 2px; }
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--surface);
+}
+button:hover:not(:disabled) { background: #e3e3e3; }
+button.primary { background: #171717; color: #fff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: #373737; }
+
+.top {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--edge);
+  background: var(--surface);
+}
+.wordmark { display: flex; gap: 8px; align-items: center; font-size: 1rem; font-weight: 720; text-decoration: none; white-space: nowrap; }
+.wordmark span { font-weight: 480; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.top-actions button { min-width: 42px; background: var(--panel); }
+.top-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; text-decoration: none; white-space: nowrap; }
+.top-actions a:hover { text-decoration: underline; }
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 400px);
+  grid-template-rows: minmax(0, 1fr);
+  height: calc(100dvh - 48px);
+}
+.workspace {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  background: var(--well);
+  color: #eee;
+  --focus-ring: #ccc;
+}
+.workspace-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; gap: 12px; color: #ccc; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.workspace button { background: var(--well-control); color: #eee; }
+.workspace button:hover:not(:disabled), .workspace button[aria-pressed=true] { background: #444; }
+.workspace :focus-visible { outline-color: var(--focus-ring); }
+.canvas-well { display: grid; place-items: center; min-height: 0; padding: clamp(14px, 2.8vw, 40px); overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.transport { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 12px 12px; }
+.transport input { accent-color: #ddd; }
+.transport output { color: #ddd; font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.editor {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+  border-inline-start: 1px solid var(--edge);
+  background: var(--panel);
+}
+.tabs { display: flex; gap: 3px; padding: 9px 12px; border-bottom: 1px solid var(--edge); }
+.tabs button { background: transparent; }
+.tabs button[aria-selected=true] { background: var(--surface); }
+#controls { overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.group { min-width: 0; margin: 0; padding: 12px 12px 14px; border: 0; border-bottom: 1px solid var(--edge); }
+.group:last-child { border-bottom: 0; }
+.group-title { margin: 0 0 11px; font-size: .95rem; font-weight: 620; }
+.fields { display: grid; gap: 9px; }
+.field { display: grid; grid-template-columns: minmax(91px, .7fr) minmax(0, 1.7fr); align-items: center; gap: 8px; }
+.field select, .field textarea, .field input:not([type=checkbox],[type=range],[type=color]) {
+  min-width: 0;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--surface);
+}
+.field textarea { min-height: 70px; resize: vertical; }
+.field input[type=color] { width: 100%; height: 34px; padding: 4px; border: 0; border-radius: 4px; background: var(--surface); }
+.field input[type=checkbox] { justify-self: start; width: 17px; height: 17px; accent-color: var(--ink); }
+input[type=range] { width: 100%; min-width: 0; accent-color: var(--ink); }
+.range-control { display: grid; grid-template-columns: minmax(0, 1fr) 4ch; gap: 6px; align-items: center; }
+.range-control output { text-align: right; font-size: .84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tool-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.group .tool-row { margin-top: 8px; }
+.editor-footer { display: grid; grid-template-columns: auto minmax(80px, 1fr); gap: 8px; padding: 9px 12px; border-top: 1px solid var(--edge); }
+.export-button { min-height: 36px; }
+
+dialog { width: min(420px, calc(100vw - 24px)); padding: 16px; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: #111a; }
+dialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+dialog h1 { margin: 0; font-size: 1.1rem; }
+dialog form > button { width: 100%; }
+#export-fields { display: grid; gap: 9px; }
+#export-status { min-height: 1.2em; color: var(--muted); }
+.notice { position: fixed; z-index: 5; bottom: 14px; left: 50%; max-width: calc(100% - 24px); transform: translateX(-50%); padding: 9px 15px; border-radius: 4px; background: #202020; color: #fff; }
+html[lang=zh] { font-weight: 350; }
+html[lang=zh] .group-title { font-weight: 500; }
+
+@media (max-width: 720px) {
+  .studio { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; }
+  .workspace { grid-template-rows: auto clamp(230px, 72vw, 420px) auto; }
+  .editor { grid-column: 1; grid-row: 2; grid-template-rows: auto auto auto; border-inline-start: 0; }
+  #controls { overflow: visible; }
+  .editor-footer { position: sticky; bottom: 0; background: var(--panel); padding-bottom: max(9px, env(safe-area-inset-bottom)); }
+  .wordmark { gap: 6px; }
+  .wordmark span { font-size: .9rem; }
+  .top-actions { gap: 6px; }
+}

@@ -1,4 +1,4 @@
-import { defaults, styles, choices, numeric, normalize, dimensions, paint, sceneSvg } from './pattern-v1.js';
+import { defaults, styles, choices, numeric, normalize, dimensions, paint, sceneSvg } from './pattern-v2.js';
 
 const $ = id => document.getElementById(id);
 const messages = {

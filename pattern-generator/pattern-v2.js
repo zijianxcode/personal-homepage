@@ -1,7 +1,7 @@
 const TAU = Math.PI * 2;
 export const defaults = Object.freeze({
   preset:'contour', shape:'arc', text:'ZJ', ratio:'1:1', cols:7, rows:7, size:70, stroke:7,
-  rotate:0, stagger:false, alternate:true, color:'#e5edab', color2:'#9da657', background:'#282d21',
+  rotate:0, stagger:false, alternate:true, color:'#111111', color2:'#555555', background:'#ffffff',
   palette:'checker', transparent:false, seed:28, jitter:0, omit:0, motion:'breathe',
   duration:6, cycles:1, active:85, phase:65, order:'diagonal',
 });
