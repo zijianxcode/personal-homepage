@@ -1,5 +1,6 @@
 {
-  "checkedAt": "2026-11-15T12:32:02.245Z",
+  "checkedAt": "2026-12-27T09:38:56.208Z",
+  "analyticsStorageOk": true,
   "primaryOk": true,
   "primaryHomepageOk": true,
   "primaryAcademyOk": true,
@@ -22,7 +23,7 @@
       "academyOk": true,
       "homepageStatusCode": 200,
       "academyStatusCode": 200,
-      "latencyMs": 1222,
+      "latencyMs": 269,
       "error": ""
     },
     {
@@ -37,7 +38,7 @@
       "academyOk": true,
       "homepageStatusCode": 200,
       "academyStatusCode": 200,
-      "latencyMs": 936,
+      "latencyMs": 794,
       "error": ""
     },
     {
@@ -47,13 +48,13 @@
       "siteUrl": "https://zijianxcode.github.io/personal-homepage/",
       "academyUrl": "https://zijianxcode.github.io/personal-homepage/academy/",
       "note": "CloudBase 整体不可用时使用；内容与 main 分支 push 同步",
-      "ok": false,
+      "ok": true,
       "homepageOk": true,
-      "academyOk": false,
+      "academyOk": true,
       "homepageStatusCode": 200,
-      "academyStatusCode": 0,
-      "latencyMs": 21027,
-      "error": "hard timeout after 15000ms (connection stalled before response)"
+      "academyStatusCode": 200,
+      "latencyMs": 1245,
+      "error": ""
     }
   ]
 }
