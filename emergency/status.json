@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T09:38:56.208Z",
+  "checkedAt": "2026-12-27T10:59:14.373Z",
   "analyticsStorageOk": true,
   "primaryOk": true,
   "primaryHomepageOk": true,
@@ -23,7 +23,7 @@
       "academyOk": true,
       "homepageStatusCode": 200,
       "academyStatusCode": 200,
-      "latencyMs": 269,
+      "latencyMs": 125,
       "error": ""
     },
     {
@@ -38,7 +38,7 @@
       "academyOk": true,
       "homepageStatusCode": 200,
       "academyStatusCode": 200,
-      "latencyMs": 794,
+      "latencyMs": 514,
       "error": ""
     },
     {
@@ -53,7 +53,7 @@
       "academyOk": true,
       "homepageStatusCode": 200,
       "academyStatusCode": 200,
-      "latencyMs": 1245,
+      "latencyMs": 2508,
       "error": ""
     }
   ]
