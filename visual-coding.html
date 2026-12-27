@@ -13,9 +13,9 @@
     <link rel="icon" type="image/svg+xml" href="Assets/img/favicon.svg">
     <link rel="apple-touch-icon" href="Assets/img/favicon.svg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preload" href="Assets/fonts/librebaskerville-v24-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="Assets/fonts/inter-v21-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="Assets/css/fonts.css?v=1">
 
     <link rel="stylesheet" href="Assets/css/style.css?v=20261009-typeblast">
 </head>
@@ -58,7 +58,7 @@
 
                 <a class="vc-card" href="pattern-generator/">
                     <div class="vc-card-media" data-zj-cover style="background:#fff">
-                        <img src="Assets/img/zj-pattern-cover-bw.webp" width="512" height="512"
+                        <img src="Assets/img/zj-pattern-cover-bw.webp" fetchpriority="high" width="512" height="512"
                             alt="ZJ Pattern Studio — black and gray arcs on a white grid" loading="eager" decoding="async">
                         <video muted loop playsinline preload="none" data-src="Assets/img/zj-pattern-cover-bw.mp4"
                             aria-hidden="true" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></video>
@@ -104,9 +104,12 @@
                 <!-- 07 · Grid Poster -->
                 <a class="vc-card" href="grid-poster/">
                     <div class="vc-card-media">
-                        <img src="Assets/img/grid-poster-cover.png"
-                            alt="Grid Poster — a wireframe room and perspective grid"
-                            width="830" height="830" loading="eager" decoding="async">
+                        <template data-preview>
+                            <img src="Assets/img/grid-poster-cover.png"
+                                alt="Grid Poster — a wireframe room and perspective grid"
+                                width="830" height="830" loading="lazy" decoding="async">
+                        </template>
+                        <noscript><img src="Assets/img/grid-poster-cover.png" alt="Grid Poster — a wireframe room and perspective grid" width="830" height="830" loading="lazy" decoding="async"></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Grid Poster</span>
@@ -119,14 +122,17 @@
                 <!-- 06 · Far From Here — 3D / 2D Music Study -->
                 <a class="vc-card" href="far-from-here/">
                     <div class="vc-card-media vc-card-media--far-from-here">
-                        <img
-                            src="Assets/img/far-from-here-cover.png"
-                            alt="Far From Here — colored geometric rays and a white circle"
-                            width="1076"
-                            height="1086"
-                            loading="eager"
-                            decoding="async"
-                        >
+                        <template data-preview>
+                            <img
+                                src="Assets/img/far-from-here-cover.png"
+                                alt="Far From Here — colored geometric rays and a white circle"
+                                width="1076"
+                                height="1086"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </template>
+                        <noscript><img src="Assets/img/far-from-here-cover.png" alt="Far From Here — colored geometric rays and a white circle" width="1076" height="1086" loading="lazy" decoding="async"></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Far From Here</span>
@@ -139,14 +145,17 @@
                 <!-- 05 · Vibe Fiber -->
                 <a class="vc-card" href="vibe-fiber/">
                     <div class="vc-card-media">
-                        <img
-                            src="Assets/img/vibe-fiber-cover.gif"
-                            alt="Vibe Fiber — retro-colored knitted lettering"
-                            width="1080"
-                            height="1080"
-                            loading="eager"
-                            decoding="async"
-                        >
+                        <template data-preview>
+                            <img
+                                src="Assets/img/vibe-fiber-cover.gif"
+                                alt="Vibe Fiber — retro-colored knitted lettering"
+                                width="1080"
+                                height="1080"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </template>
+                        <noscript><img src="Assets/img/vibe-fiber-cover.gif" alt="Vibe Fiber — retro-colored knitted lettering" width="1080" height="1080" loading="lazy" decoding="async"></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Vibe Fiber</span>
@@ -159,14 +168,17 @@
                 <!-- 04 · Effecter -->
                 <a class="vc-card" href="projects/effecter/">
                     <div class="vc-card-media vc-card-media--effecter">
-                        <img
-                            src="Assets/img/effecter-cover.gif"
-                            alt="VIBE coding — 23 animated image effects"
-                            width="800"
-                            height="608"
-                            loading="lazy"
-                            decoding="async"
-                        >
+                        <template data-preview>
+                            <img
+                                src="Assets/img/effecter-cover.gif"
+                                alt="VIBE coding — 23 animated image effects"
+                                width="800"
+                                height="608"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </template>
+                        <noscript><img src="Assets/img/effecter-cover.gif" alt="VIBE coding — 23 animated image effects" width="800" height="608" loading="lazy" decoding="async"></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Effecter</span>
@@ -179,14 +191,17 @@
                 <!-- 03 · Card Freeze -->
                 <a class="vc-card" href="card-freeze/">
                     <div class="vc-card-media vc-card-media--live">
-                        <iframe
-                            src="card-freeze/"
-                            class="vc-card-iframe"
-                            loading="lazy"
-                            scrolling="no"
-                            tabindex="-1"
-                            title="Card Freeze Preview"
-                        ></iframe>
+                        <template data-preview>
+                            <iframe
+                                src="card-freeze/"
+                                class="vc-card-iframe"
+                                loading="lazy"
+                                scrolling="no"
+                                tabindex="-1"
+                                title="Card Freeze Preview"
+                            ></iframe>
+                        </template>
+                        <noscript><iframe src="card-freeze/" class="vc-card-iframe" loading="lazy" scrolling="no" tabindex="-1" title="Card Freeze Preview"></iframe></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Card Freeze</span>
@@ -199,14 +214,17 @@
                 <!-- 02 · Kinetic Typography Clock -->
                 <a class="vc-card" href="projects/kinetic-typography-clock.html">
                     <div class="vc-card-media vc-card-media--live">
-                        <iframe
-                            src="projects/kinetic-typography-clock.html"
-                            class="vc-card-iframe"
-                            loading="lazy"
-                            scrolling="no"
-                            tabindex="-1"
-                            title="Kinetic Typography Clock Preview"
-                        ></iframe>
+                        <template data-preview>
+                            <iframe
+                                src="projects/kinetic-typography-clock.html"
+                                class="vc-card-iframe"
+                                loading="lazy"
+                                scrolling="no"
+                                tabindex="-1"
+                                title="Kinetic Typography Clock Preview"
+                            ></iframe>
+                        </template>
+                        <noscript><iframe src="projects/kinetic-typography-clock.html" class="vc-card-iframe" loading="lazy" scrolling="no" tabindex="-1" title="Kinetic Typography Clock Preview"></iframe></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Kinetic Typography Clock</span>
@@ -219,14 +237,17 @@
                 <!-- 01 · Floating Clock -->
                 <a class="vc-card" href="projects/floating-clock.html">
                     <div class="vc-card-media vc-card-media--live">
-                        <iframe
-                            src="projects/floating-clock.html"
-                            class="vc-card-iframe"
-                            loading="lazy"
-                            scrolling="no"
-                            tabindex="-1"
-                            title="Floating Clock Preview"
-                        ></iframe>
+                        <template data-preview>
+                            <iframe
+                                src="projects/floating-clock.html"
+                                class="vc-card-iframe"
+                                loading="lazy"
+                                scrolling="no"
+                                tabindex="-1"
+                                title="Floating Clock Preview"
+                            ></iframe>
+                        </template>
+                        <noscript><iframe src="projects/floating-clock.html" class="vc-card-iframe" loading="lazy" scrolling="no" tabindex="-1" title="Floating Clock Preview"></iframe></noscript>
                     </div>
                     <div class="vc-card-info">
                         <span class="vc-card-title lang-en">Floating Clock</span>
@@ -247,9 +268,9 @@
         <span id="copyright">zijian © 2026</span>
     </footer>
 
-    <script src="Assets/js/config.js"></script>
-    <script src="Assets/js/analytics.js?v=20260319-cloudbase-uv"></script>
-    <script src="Assets/js/vc-page.js"></script>
+    <script src="Assets/js/config.js" defer></script>
+    <script src="Assets/js/analytics.js?v=20260319-cloudbase-uv" defer></script>
+    <script src="Assets/js/vc-page.js?v=1.8.0" defer></script>
     <script src="Assets/js/typeblast-cover.js?v=20261009" defer></script>
     <script src="Assets/js/zj-pattern-cover.js?v=1" defer></script>
 </body>

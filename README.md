@@ -6,19 +6,19 @@ Static personal homepage (Work / Info / Things). Dark theme, particle background
 
 ## Latest Project
 
+2026-12-13 · [ZJ Pattern Studio](https://bananabox.plus/pattern-generator/) 接入 Visual Coding，支持重复图案、动态预览与导出。作品目录现有十项。
+
 2026-10-09：TypeBlast 英文打字复刻接入 Visual Coding 首位，当前共九个项目。用户指定像素钥匙 PNG 完整展示，封面加入离屏暂停、减少动态效果降级的像素跳动。正式入口 `/typeblast/`；发布记录见 [TypeBlast 接入](docs/engineering/typeblast.md)。
 
 2026-10-08：FIELD 接入 Visual Coding，当前共八个项目。使用用户指定黑白 PNG 封面，提供照片取色与轮廓编译、连续迷彩、圆角立方体叠放预览及 PNG/SVG 导出。正式入口为 `/field-camo/`；发布记录见 [FIELD 接入](docs/engineering/field-camo.md)。
 
 ## Latest Update
 
-Updated on 2026-10-08 (`v1.7.0`):
+2026-12-27 · [v1.8.0 Release](https://github.com/zijianxcode/personal-homepage/releases/tag/v1.8.0) · [版本说明与性能对照](docs/releases/v1.8.0.md)
 
-- **作品扩展**：Visual Coding 共七个项目，近期接入 Card Freeze、Effecter、Vibe Fiber、Far From Here、Grid Poster，统一倒序展示和返回入口。
-- **性能优化**：Vibe Fiber 减少像素读取、字体重复测量和针目绘制开销。
-- **复制防护**：生产构建自动覆盖作品列表与项目入口，增加域名校验、脚本压缩/混淆和缓存版本标记。
-- **安全加固**：六类 Things 课程统一服务端鉴权，主域强制 HTTPS，发布流程与 CI 增加权限测试。
-- **版本包**：[v1.7.0 Release](https://github.com/zijianxcode/personal-homepage/releases/tag/v1.7.0) 提供完整生产静态包和 SHA-256 校验文件；见 [版本说明](docs/releases/v1.7.0.md)。
+- 正式 API 升至 Node.js 24.11，保持原有路径。加强请求限流、脚本来源限制和跨站嵌入防护。
+- 首页和作品目录使用同源字体，粒子动画在后台暂停。目录按需加载七个预览，移动端模拟首次传输量减少约 92.6%。
+- 生产构建压缩公共脚本并移除源映射。字体来自 [Google Fonts](https://github.com/google/fonts)，授权文件随字体保存在 [Assets/fonts](Assets/fonts)。
 
 详见 [CHANGELOG.md](CHANGELOG.md) · [docs/DEPLOYMENT-STABLE.md](docs/DEPLOYMENT-STABLE.md)
 

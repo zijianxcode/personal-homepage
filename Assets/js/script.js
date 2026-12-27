@@ -10,7 +10,6 @@
         MOBILE_BREAKPOINT: 768
     };
 
-    var isPageVisible = true;
     var mouse = { x: -9999, y: -9999 };
 
     // ==========================================
@@ -26,6 +25,7 @@
         this.ctx = this.canvas.getContext('2d');
         this.particles = [];
         this.animId = null;
+        this.tick = this.animate.bind(this);
         this.resizeFrame = null;
         this.frameCount = 0;
         this.isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
@@ -70,6 +70,15 @@
     ParticleBackground.prototype.bindEvents = function () {
         var self = this;
 
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                if (self.animId !== null) cancelAnimationFrame(self.animId);
+                self.animId = null;
+            } else if (self.animId === null) {
+                self.animate();
+            }
+        });
+
         window.addEventListener('resize', function () {
             if (self.resizeFrame) return;
             self.resizeFrame = requestAnimationFrame(function () {
@@ -93,23 +102,22 @@
     };
 
     ParticleBackground.prototype.animate = function () {
-        var self = this;
-
-        if (!isPageVisible) {
-            this.animId = window.setTimeout(function () { self.animate(); }, 250);
-            return;
-        }
+        this.animId = null;
+        if (document.hidden) return;
 
         this.frameCount++;
         if (this.isMobile && this.frameCount % 2 !== 0) {
-            this.animId = requestAnimationFrame(function () { self.animate(); });
+            this.animId = requestAnimationFrame(this.tick);
             return;
         }
 
         this.ctx.clearRect(0, 0, this.width, this.height);
 
-        var particleColor = 'rgba(255, 255, 255, 0.25)';
-        var lineColor = 'rgba(255, 255, 255, 0.06)';
+        this.ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        this.ctx.lineWidth = 0.5;
+        var radius = PARTICLE_CONFIG.MOUSE_RADIUS;
+        var reach = PARTICLE_CONFIG.CONNECTION_DISTANCE;
 
         for (var i = 0; i < this.particles.length; i++) {
             var p = this.particles[i];
@@ -122,17 +130,15 @@
 
             var dx = mouse.x - p.x;
             var dy = mouse.y - p.y;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < PARTICLE_CONFIG.MOUSE_RADIUS) {
-                var force = (PARTICLE_CONFIG.MOUSE_RADIUS - dist) / PARTICLE_CONFIG.MOUSE_RADIUS;
+            var distanceSquared = dx * dx + dy * dy;
+            if (distanceSquared < radius * radius) {
+                var force = (radius - Math.sqrt(distanceSquared)) / radius;
                 p.x -= dx * force * 0.02;
                 p.y -= dy * force * 0.02;
             }
 
             this.ctx.beginPath();
             this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            this.ctx.fillStyle = particleColor;
             this.ctx.fill();
 
             var connections = 0;
@@ -140,16 +146,13 @@
                 var p2 = this.particles[j];
                 var cx = p.x - p2.x;
                 var cy = p.y - p2.y;
-                var cdist = Math.sqrt(cx * cx + cy * cy);
-
-                if (cdist < PARTICLE_CONFIG.CONNECTION_DISTANCE) {
-                    var opacity = 1 - cdist / PARTICLE_CONFIG.CONNECTION_DISTANCE;
+                var separationSquared = cx * cx + cy * cy;
+                if (separationSquared < reach * reach) {
+                    var opacity = 1 - Math.sqrt(separationSquared) / reach;
                     this.ctx.beginPath();
                     this.ctx.moveTo(p.x, p.y);
                     this.ctx.lineTo(p2.x, p2.y);
-                    this.ctx.strokeStyle = lineColor;
                     this.ctx.globalAlpha = opacity;
-                    this.ctx.lineWidth = 0.5;
                     this.ctx.stroke();
                     this.ctx.globalAlpha = 1;
                     connections++;
@@ -157,7 +160,7 @@
             }
         }
 
-        this.animId = requestAnimationFrame(function () { self.animate(); });
+        this.animId = requestAnimationFrame(this.tick);
     };
 
     // ==========================================
@@ -745,22 +748,11 @@
     }
 
     // ==========================================
-    // Page Visibility
-    // ==========================================
-
-    function initVisibility() {
-        document.addEventListener('visibilitychange', function () {
-            isPageVisible = !document.hidden;
-        });
-    }
-
-    // ==========================================
     // Init
     // ==========================================
 
     document.addEventListener('DOMContentLoaded', function () {
         try {
-            initVisibility();
             initTabs();
             initLang();
             initThemeToggle();

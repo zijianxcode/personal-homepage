@@ -33,4 +33,4 @@ jobs:
       - name: Check production JavaScript
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          node --test tests/site-scripts.test.cjs
+          node --test tests/site-scripts.test.cjs tests/site-performance.test.cjs
