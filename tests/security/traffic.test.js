@@ -144,11 +144,23 @@ test('a permitted JSON preflight, encoded visit and valid message still work', a
 });
 
 test('CloudBase preserves the reviewed dependency overrides when updating the function', () => {
-  const config = JSON.parse(read('cloudbaserc.json')).functions.find(fn => fn.name === 'dm-api');
+  const config = JSON.parse(read('cloudbaserc.json')).functions.find(fn => fn.name === 'dm-api-node24');
   assert.equal(config.installDependency, false, 'upload the local npm ci output');
   const pkg = JSON.parse(read('cloudfunctions/dm-api/package.json'));
   const lock = JSON.parse(read('cloudfunctions/dm-api/package-lock.json'));
   for (const [name, version] of Object.entries(pkg.overrides)) {
     assert.equal(lock.packages['node_modules/' + name].version, version);
   }
+});
+
+test('the homepage keeps its public route while the event function uses Node.js 24 and the existing budget', () => {
+  const config = JSON.parse(read('cloudbaserc.json')).functions.find(fn => fn.name === 'dm-api-node24');
+  assert.ok(config, 'missing Node 24 deployment target');
+  assert.equal(config.dir, 'cloudfunctions/dm-api');
+  assert.equal(config.runtime, 'Nodejs24.11');
+  assert.equal(config.handler, 'index.main');
+  assert.equal(config.memorySize, 256);
+  assert.equal(config.timeout, 10);
+  assert.ok(read('Assets/js/config.js').includes('.service.tcloudbase.com/dm-api\''));
+  assert.ok(!read('cloudfunctions/dm-api/scf_bootstrap').includes('node18'));
 });

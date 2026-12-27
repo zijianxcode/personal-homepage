@@ -101,8 +101,11 @@ Root safety rule:
 - New external dependencies require a security review and a concrete rollback path.
 - CloudBase is the only visitor counter. The homepage, research page and inbox use a script policy restricted to their own origin.
 - The API throttles traffic per warm function instance. Counters expire in memory and are independent across instances. Keep the session signing key separate from the admin password.
+- Both production builds use Terser to shorten local identifiers and remove development comments in `Assets/js`. They preserve global APIs and license comments, skip source maps and leave repository sources readable. Treat this as a small obstacle to casual copying. Keep all sensitive operations on the server.
 
 ### Updating the API
+
+The gateway keeps the public path `/dm-api` and forwards to the `dm-api-node24` event function on Node.js 24.11. The source directory remains `cloudfunctions/dm-api`. Update the active function by name without changing the public URL.
 
 Use Node.js 22.21+ for the build tools and CloudBase CLI 3.x. Run these commands from the repository root. The cloud installer can resolve different versions from those in the lockfile, so the function ships with its local production dependencies. Repeat the clean install before each update. Check for platform-specific binaries before adding native modules.
 
@@ -111,7 +114,7 @@ npm ci --prefix cloudfunctions/dm-api --omit=dev --ignore-scripts
 npm audit --prefix cloudfunctions/dm-api --omit=dev
 npm run test:security
 npm run test:things-access
-tcb fn code update dm-api --dir cloudfunctions/dm-api --deployMode cos -e "$(node -p "require('./cloudbaserc.json').envId")"
+tcb fn code update dm-api-node24 --dir cloudfunctions/dm-api --deployMode cos -e "$(node -p "require('./cloudbaserc.json').envId")"
 ```
 
 After the function returns to Active, use `tcb fn code download` in a private temporary directory. Compare the handler and installed package versions with the release files and lockfile. The static site has a separate release process.

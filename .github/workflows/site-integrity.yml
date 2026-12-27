@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Check site integrity
         run: npm run test:site-integrity
@@ -29,3 +29,8 @@ jobs:
 
       - name: Check API access boundaries
         run: npm run test:security
+
+      - name: Check production JavaScript
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test tests/site-scripts.test.cjs

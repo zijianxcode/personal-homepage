@@ -15,8 +15,8 @@
     "test:site-integrity": "node check-site-integrity.js && npm run test:effecter-release",
     "test:effecter-release": "node --test tests/effecter-release.test.cjs",
     "test:things-access": "node check-things-access.js",
-    "postbuild:cloudbase": "node scripts/protect-visual-coding.js .cloudbase-deploy",
-    "postbuild": "node scripts/protect-visual-coding.js dist",
+    "postbuild:cloudbase": "node scripts/protect-visual-coding.js .cloudbase-deploy && node scripts/compact-site-js.js .cloudbase-deploy",
+    "postbuild": "node scripts/protect-visual-coding.js dist && node scripts/compact-site-js.js dist",
     "test:vc-protection": "node --test tests/visual-coding/protection.test.js",
     "test:security": "node --test tests/security/*.test.js"
   },

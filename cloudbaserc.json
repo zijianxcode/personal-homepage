@@ -3,10 +3,12 @@
   "envId": "homepage-1gthisc4771d43ac",
   "functions": [
     {
-      "name": "dm-api",
+      "name": "dm-api-node24",
+      "dir": "cloudfunctions/dm-api",
+      "memorySize": 256,
       "handler": "index.main",
       "installDependency": false,
-      "runtime": "Nodejs18.15",
+      "runtime": "Nodejs24.11",
       "timeout": 10,
       "envVariables": {
         "ADMIN_PASSWORD": "{{env.ADMIN_PASSWORD}}",
