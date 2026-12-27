@@ -1,5 +1,5 @@
 /**
- * Shared search text normalization used by both site-index.js and site-detail.js.
+ * Shared search text normalization used by the archive and article directories.
  */
 function compactText(value) {
     return String(value || '').replace(/\s+/g, ' ').trim();

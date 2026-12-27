@@ -6,9 +6,57 @@
     const originalAttrs = new WeakMap();
     let currentLang = supported.has(localStorage.getItem(STORAGE_KEY)) ? localStorage.getItem(STORAGE_KEY) : DEFAULT_LANG;
     let isApplying = false;
-    let scheduled = false;
 
     const exact = {
+        '榜单': 'Ranking',
+        '方向': 'Topics',
+        '高星': 'Top rated',
+        '成员': 'Members',
+        '归档': 'Archive',
+        '这里收录了人工智能、交互和设计领域的论文。每篇先讲研究发现，再看作者怎么做、结论有哪些局限。': 'Explore papers on AI, interaction and design. Each guide opens with the findings, then covers the methods and limitations.',
+        '收录概览': 'Collection',
+        '全部论文': 'All papers',
+        '论文': 'Papers',
+        '最近收录': 'Latest addition',
+        '快速入口': 'Quick access',
+        '完整榜单': 'Full ranking',
+        '未评分': 'Unrated',
+        '收录论文': 'Papers',
+        '综合评分': 'Overall score',
+        '按研究方向找论文': 'Browse by field',
+        '按问题找论文': 'Browse by question',
+        '智能体怎么分工、调用工具？': 'How do agents share tasks and use tools?',
+        '人和 AI 怎么配合更顺手？': 'How can people and AI work better together?',
+        '怎么判断模型答得好不好？': 'How do we evaluate a model’s answers?',
+        '模型的判断对谁不公平？': 'Who might be disadvantaged by a model’s decisions?',
+        'AI 怎么读懂图片和视频？': 'How does AI interpret images and video?',
+        'AI · 人工智能': 'AI · Artificial intelligence',
+        'ML · 机器学习': 'ML · Machine learning',
+        'CV · 计算机视觉': 'CV · Computer vision',
+        'HCI · 人机交互': 'HCI · Human–computer interaction',
+        'UX · 用户体验': 'UX · User experience',
+        'NLP · 自然语言处理': 'NLP · Natural language processing',
+        '收录当月': 'Latest month',
+        '近 14 天收录': 'Papers in the last 14 days',
+        '近 14 天': 'Last 14 days',
+        '增减与前 14 天相比': 'Change from the previous 14 days',
+        '日会记录': 'Daily notes',
+        '搜日期、标题或关键词': 'Search dates, titles or keywords',
+        '搜论文、作者或关键词': 'Find papers, authors or topics',
+        '搜索记录': 'Search records',
+        '清除筛选': 'Clear filters',
+        '关闭': 'Close',
+        '这条记录已撤下': 'This entry has been withdrawn',
+        '当天没有日会笔记': 'No notes for this day',
+        '升级迭代': 'Review notes',
+        '评审会': 'Reviews',
+        '查看原文 ↗': 'Original ↗',
+        '没找到，试试更短的关键词。': 'No results. Try a shorter keyword.',
+        '试试更短的关键词，或清除筛选。': 'Try a shorter keyword or clear the filters.',
+        '请从目录里选择其他文章。': 'Choose another article from the list.',
+        '还没有记录。': 'No records yet.',
+        '暂时没有内容。': 'No content yet.',
+        '段落导航': 'In this article',
         '研究所': 'Research Institute',
         '无量空处': 'Unlimited Void',
         '最新更新': 'Latest',
@@ -21,27 +69,20 @@
         '查看论文排行榜': 'View Ranking',
         '进入高星论文': 'High-Score Papers',
         'Research Dashboard': 'Research Dashboard',
-        '本主页以追踪前沿论文、沉淀研究主题、记录成员能力进化为核心，构建一个持续更新的学术协作场。我们希望把阅读、总结、讨论与写作连接成清晰可浏览的知识流，让每一次学习都能被积累、被连接、被推进。': 'This workspace tracks frontier papers, develops research themes, and records member progress as a continuously updated academic collaboration system. Reading, summarizing, discussion, and writing stay connected as a browsable knowledge flow.',
         'Snapshot': 'Snapshot',
         '当前学术概览': 'Current Overview',
-        '数据来自源目录实时扫描，按时间倒序组织。首页优先展示更适合学术浏览的内容层级。': 'Data is scanned from the source directory and ordered by time. The homepage prioritizes layers that fit academic browsing.',
         '总记录': 'Total Records',
-        '研究包': 'Packages',
         '成员记录': 'Member Notes',
         '研究主题': 'Topics',
         '最新时间': 'Latest Time',
         'Quick Access': 'Quick Access',
         '核心学术入口': 'Core Academic Entry',
-        '按你的实际使用路径组织：先看资讯，再找灵感，最后沉淀成可追踪的研究方向。': 'Organized around the actual workflow: scan updates, find inspiration, then turn it into trackable research directions.',
-        '论文资讯': 'Paper Feed',
         '先快速扫最近收集了什么。': 'Quickly scan what was collected recently.',
         '精选论文': 'Selected Papers',
-        '看五条榜单和高星库，决定先读哪篇。': 'Use Gojo ranking and the high-score library to decide what to read first.',
         '把主题、问题和热点合在一起找方向。': 'Combine topics, questions, and trends to find directions.',
         '成员判断': 'Member Judgment',
         '只在需要追溯判断来源时进入。': 'Use this only when you need to trace judgment sources.',
         'Today Desk': 'Today Desk',
-        '今日研究工作台': 'Today Research Desk',
         'Time Search': 'Time Search',
         '按时间回溯': 'Search by Time',
         '最新一天': 'Latest Day',
@@ -55,18 +96,14 @@
         '趋势': 'Trend',
         'Gojo Ranking': 'Gojo Ranking',
         '近 3 天论文排行榜': '3-Day Paper Ranking',
-        '只显示前五篇。评分决定优先级，未评分论文排在后面等待判断。': 'Only the top five are shown. Ratings decide priority; unrated papers stay after rated ones.',
         'Research Radar': 'Research Radar',
         '研究方向雷达': 'Research Radar',
         'Trend Filters': 'Trend Filters',
-        '热点筛选': 'Hot Filters',
         'Idea Lenses': 'Idea Lenses',
         '按问题找灵感': 'Find Ideas by Question',
         'Topic Tracks': 'Topic Tracks',
-        '按主题找积累': 'Build by Topic',
         'Members': 'Members',
         '研究角色': 'Research Roles',
-        '首页已收敛为学术视图。周会、升级迭代等内容仍保留在': 'The homepage is focused on academic browsing. Meeting notes, iterations, and other records remain in',
         '中': '中',
         'EN': 'EN',
         '返回总览': 'Back to Overview',
@@ -77,14 +114,12 @@
         '共 0 条': '0 records',
         '目录': 'Menu',
         '首页': 'Home',
-        '段落导航': 'Section Navigation',
         '正文快速定位': 'Quick section navigation',
         '载入中...': 'Loading...',
         '原文链接': 'Original Link',
         '复制到 Obsidian': 'Copy to Obsidian',
         '全部': 'All',
         '周会讨论': 'Meeting Notes',
-        '评审会': 'Review',
         '暂无记录': 'No Records',
         '没有匹配的记录': 'No Matching Records',
         '当前筛选条件下没有可展示的内容。': 'No content is available under the current filters.',
@@ -98,27 +133,17 @@
         '记录导航列表': 'Record navigation list',
         '全部记录': 'All Records',
         '论文总结': 'Paper Notes',
-        '升级迭代': 'Iterations',
-        '高星论文': 'High-Score Papers',
         '候选': 'Candidates',
         '已评分': 'Rated',
         '最新': 'Latest',
         '前 10': 'Top 10',
         '前 20': 'Top 20',
         '排行榜统计': 'Ranking stats',
-        '排行榜显示数量': 'Ranking size',
         '阅读': 'Read',
         '金': 'Gold',
         '银': 'Silver',
         '铜': 'Bronze',
-        '方向': 'Direction',
         '问题': 'Question',
-        '待五条老师评定': 'Awaiting Gojo Rating',
-        '未评分': 'Unrated',
-        '已进入近 3 天资讯池，可先按 AI / NLP 方向暂存观察。': 'Added to the 3-day intake pool; temporarily track it under AI / NLP.',
-        '已进入近 3 天资讯池，可先按 AI / HCI 方向暂存观察。': 'Added to the 3-day intake pool; temporarily track it under AI / HCI.',
-        '已进入近 3 天资讯池，可先按 AI / ML 方向暂存观察。': 'Added to the 3-day intake pool; temporarily track it under AI / ML.',
-        '已进入近 3 天资讯池，可先按 AI / CV 方向暂存观察。': 'Added to the 3-day intake pool; temporarily track it under AI / CV.',
         '研究主题分布': 'Research Topic Distribution',
         '基准、指标、可复现性和评测方法。': 'Benchmarks, metrics, reproducibility, and evaluation methods.',
         '用户体验、人机协作、界面理解与设计方法。': 'User experience, human-AI collaboration, interface understanding, and design methods.',
@@ -134,10 +159,6 @@
         '野蔷薇': 'Nobara',
         '惠': 'Megumi',
         '五条悟': 'Gojo',
-        '下一步：等待五条老师评定': 'Next: wait for Gojo rating',
-        '下一步：优先精读，提炼可迁移研究问题': 'Next: read deeply and extract transferable research questions',
-        '下一步：加入候选池，观察是否能连接现有课题': 'Next: add to the candidate pool and check links to current topics',
-        '下一步：暂存归档，保留为背景材料': 'Next: archive as background material',
         '前沿判断与优先级': 'Frontier judgment and priority',
         '跨域线索追踪': 'Cross-domain signal tracking',
         '批判视角与问题意识': 'Critical perspective and problem awareness',
@@ -171,39 +192,24 @@
     };
 
     const patterns = [
-        [/^研究包\s+(\d+)$/, 'Research Packages $1'],
+        [/^目录 · (\d+)$/, 'Menu · $1'],
+        [/^(\d+) 篇$/, '$1 papers'],
         [/^成员记录\s+(\d+)$/, 'Member Notes $1'],
         [/^研究主题\s+(\d+)$/, 'Research Topics $1'],
         [/^查看全部\s+(\d+)\s+条归档$/, 'View all $1 archived records'],
         [/^(\d+)\s+条记录$/, '$1 records'],
         [/^共\s+(\d+)\s+条$/, '$1 records'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+最新一天$/, 'Matched $1 records · Latest Day'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+近\s+3\s+天$/, 'Matched $1 records · Last 3 Days'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+近\s+7\s+天$/, 'Matched $1 records · Last 7 Days'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+本月$/, 'Matched $1 records · This Month'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+最新一天\s+·\s+周会讨论$/, 'Matched $1 records · Latest Day · Meeting Notes'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+近\s+3\s+天\s+·\s+周会讨论$/, 'Matched $1 records · Last 3 Days · Meeting Notes'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+近\s+7\s+天\s+·\s+周会讨论$/, 'Matched $1 records · Last 7 Days · Meeting Notes'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+本月\s+·\s+周会讨论$/, 'Matched $1 records · This Month · Meeting Notes'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+最新一天\s+·\s+评审会$/, 'Matched $1 records · Latest Day · Review'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+近\s+3\s+天\s+·\s+评审会$/, 'Matched $1 records · Last 3 Days · Review'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+近\s+7\s+天\s+·\s+评审会$/, 'Matched $1 records · Last 7 Days · Review'],
-        [/^匹配\s+(\d+)\s+条\s+·\s+本月\s+·\s+评审会$/, 'Matched $1 records · This Month · Review'],
-        [/^匹配\s+(\d+)\s+条(?:\s+·\s+(.+))?$/, 'Matched $1 records$2'],
         [/^当前\s+(\d+)\/(\d+)$/, 'Current $1/$2'],
         [/^当前\s+0\/0$/, 'Current 0/0'],
         [/^最新记录\s+(.+)$/, 'Latest record $1'],
         [/^(\d+)\s+段$/, '$1 sections'],
         [/^打开(.+)$/, 'Open $1'],
         [/^五条老师评定\s+(.+)$/, 'Gojo rating $1'],
-        [/^待五条老师评定\s+·\s+未评分$/, 'Awaiting Gojo Rating · Unrated'],
         [/^综合评分\s+(.+)$/, 'Overall score $1'],
         [/^已进入近\s+3\s+天资讯池，可先按\s+(.+)\s+方向暂存观察。$/, 'Added to the 3-day intake pool; temporarily track it under $1.'],
-        [/^当前最高优先级\s+(.+)，先从排行榜第一篇进入。$/, 'Current top priority: $1. Start from the first ranked paper.'],
         [/^近\s+3\s+天已有\s+(\d+)\s+篇完成评分，其余先留在候选池。$/, '$1 papers from the last 3 days are rated; keep the rest in the candidate pool.'],
         [/^最近更活跃的线索是\s+(.+)，适合继续往下钻。$/, 'The most active recent signal is $1. It is worth drilling into.'],
         [/^近\s+14\s+天\s+(\d+)\s+·\s+\+(\d+)$/, 'Last 14 days $1 · +$2'],
-        [/^当前最活跃方向：(.+)\s+·\s+(\d+)\s+条$/, 'Most active direction: $1 · $2 records'],
         [/^来自源目录的\s+(\d+)\s+条能力进化记录，按时间倒序排列。$/, '$1 role-progress records from the source directory, ordered newest first.'],
         [/^源目录中的全部 Markdown 记录，按时间倒序自动汇总。 共\s+(\d+)\s+条。$/, 'All Markdown records from the source directory, ordered newest first. $1 records.'],
         [/^源目录中的论文总结，按时间倒序自动汇总。 共\s+(\d+)\s+条。$/, 'Paper notes from the source directory, ordered newest first. $1 records.'],
@@ -217,13 +223,9 @@
     ];
 
     const attrTranslations = {
-        '搜索论文、成员、主题或讨论关键词': 'Search papers, members, topics, or meeting keywords',
         '首页搜索': 'Homepage search',
         '提交搜索': 'Submit search',
         '记录类型筛选': 'Record type filters',
-        '正文快速定位': 'Quick section navigation',
-        '排行榜统计': 'Ranking stats',
-        '排行榜显示数量': 'Ranking size',
         '研究所 logo': 'Research Institute logo'
     };
 
@@ -237,6 +239,7 @@
         '.nav-title',
         '.research-package-title',
         '.obsidian-status',
+        '.ranking-insight',
         '[data-no-i18n]'
     ].join(',');
 
@@ -265,7 +268,8 @@
         if (shouldSkip(node)) return;
         if (!originalTexts.has(node)) originalTexts.set(node, node.nodeValue);
         const original = originalTexts.get(node);
-        node.nodeValue = currentLang === 'en' ? translateText(original) : original;
+        const next = currentLang === 'en' ? translateText(original) : original;
+        if (node.nodeValue !== next) node.nodeValue = next;
     }
 
     function applyAttributes(element) {
@@ -281,7 +285,8 @@
                 store[attr] = element.getAttribute(attr);
             }
             const original = store[attr] || '';
-            element.setAttribute(attr, currentLang === 'en' ? (attrTranslations[original] || translateText(original)) : original);
+            const next = currentLang === 'en' ? (attrTranslations[original] || translateText(original)) : original;
+            if (element.getAttribute(attr) !== next) element.setAttribute(attr, next);
         });
     }
 
@@ -322,18 +327,11 @@
     function applyLanguage() {
         if (isApplying) return;
         isApplying = true;
+        observer.disconnect();
         walk(document.body);
         updateControls();
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
         isApplying = false;
-    }
-
-    function scheduleApply() {
-        if (scheduled || isApplying) return;
-        scheduled = true;
-        window.requestAnimationFrame(() => {
-            scheduled = false;
-            applyLanguage();
-        });
     }
 
     document.addEventListener('click', (event) => {
@@ -346,28 +344,25 @@
         applyLanguage();
     });
 
-    const observer = new MutationObserver((mutations) => {
-        if (isApplying) return;
-        mutations.forEach((mutation) => {
-            if (mutation.type === 'characterData') {
-                const original = originalTexts.get(mutation.target);
-                if (!original) return;
-                const expected = currentLang === 'en' ? translateText(original) : original;
-                if (mutation.target.nodeValue !== expected) {
-                    originalTexts.delete(mutation.target);
-                }
+    // Only translate new interface nodes. Article text and citations keep their original language.
+    const observer = new MutationObserver(mutations => {
+        if (currentLang !== 'en' || isApplying) return;
+        observer.disconnect();
+        for (const change of mutations) {
+            if (shouldSkip(change.target)) continue;
+            if (change.type === 'characterData') {
+                originalTexts.delete(change.target);
+                applyTextNode(change.target);
+            } else {
+                for (const node of change.addedNodes) walk(node);
             }
-        });
-        scheduleApply();
+        }
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     });
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            applyLanguage();
-            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-        });
+        document.addEventListener('DOMContentLoaded', applyLanguage);
     } else {
         applyLanguage();
-        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
 })();
