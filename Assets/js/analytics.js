@@ -5,7 +5,6 @@
     var VISITOR_STORAGE_KEY = 'site_analytics_visitor_id';
     var SITE_KEY = 'personal-homepage';
     var COUNT_ELEMENT_ID = 'busuanzi_value_site_uv';
-    var FALLBACK_DELAY_MS = 3000;
 
     function canUseStorage() {
         try {
@@ -36,26 +35,13 @@
         return created;
     }
 
-    function updateShadowValue(count) {
+    function displayCount(count) {
         var el = document.getElementById(COUNT_ELEMENT_ID);
-        if (!el || typeof count !== 'number' || !isFinite(count)) return;
-
+        if (!el || !Number.isSafeInteger(count) || count < 0) return;
+        el.textContent = String(count);
+        el.dataset.analyticsSource = 'cloudbase';
         el.dataset.selfHostedUv = String(count);
-        window.__selfHostedAnalytics = {
-            siteUv: count,
-            updatedAt: Date.now()
-        };
-    }
-
-    function applyFallbackCount(count) {
-        var el = document.getElementById(COUNT_ELEMENT_ID);
-        if (!el || typeof count !== 'number' || !isFinite(count)) return;
-
-        var current = (el.textContent || '').trim();
-        if (!current || current === '-' || current === '0') {
-            el.textContent = String(count);
-            el.dataset.analyticsSource = 'cloudbase-fallback';
-        }
+        window.__selfHostedAnalytics = { siteUv: count, updatedAt: Date.now() };
     }
 
     function trackVisit() {
@@ -84,12 +70,7 @@
     function init() {
         trackVisit()
             .then(function (data) {
-                if (typeof data.uv === 'number') {
-                    updateShadowValue(data.uv);
-                    window.setTimeout(function () {
-                        applyFallbackCount(data.uv);
-                    }, FALLBACK_DELAY_MS);
-                }
+                displayCount(data.uv);
             })
             .catch(function (err) {
                 console.warn('Self-hosted analytics unavailable:', err);

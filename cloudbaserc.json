@@ -5,6 +5,7 @@
     {
       "name": "dm-api",
       "handler": "index.main",
+      "installDependency": false,
       "runtime": "Nodejs18.15",
       "timeout": 10,
       "envVariables": {

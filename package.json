@@ -23,7 +23,7 @@
   "devDependencies": {
     "@cloudbase/cli": "^2.12.2",
     "javascript-obfuscator": "4.1.1",
-    "parse5": "7.3.0",
-    "terser": "5.44.0"
+    "parse5": "8.1.1",
+    "terser": "5.51.4"
   }
 }

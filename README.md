@@ -96,10 +96,25 @@ Root safety rule:
 - Public pages must not rely on client-side equality checks for access control.
 - All six Things course pages use server-side permit resources; keep codes and content in CloudBase environment configuration.
 - CI and production deployment run `npm run test:security` and `npm run test:things-access`.
-- Production custom domains enforce HTTPS and basic security response headers. Inspect or restore settings with `scripts/harden-hosting-security.js`; its backup stays local.
+- Production custom domains enforce HTTPS and allow only same-origin framing. Inspect or restore settings with `scripts/harden-hosting-security.js`; its backup stays local.
 - Third-party script execution is prohibited by default; use local vendored assets or server-owned endpoints first.
 - New external dependencies require a security review and a concrete rollback path.
-- CloudBase self-hosted UV counting runs via `Assets/js/analytics.js`; legacy counter DOM identifiers remain in use.
+- CloudBase is the only visitor counter. The homepage, research page and inbox use a script policy restricted to their own origin.
+- The API throttles traffic per warm function instance. Counters expire in memory and are independent across instances. Keep the session signing key separate from the admin password.
+
+### Updating the API
+
+Use Node.js 22.21+ for the build tools and CloudBase CLI 3.x. Run these commands from the repository root. The cloud installer can resolve different versions from those in the lockfile, so the function ships with its local production dependencies. Repeat the clean install before each update. Check for platform-specific binaries before adding native modules.
+
+```bash
+npm ci --prefix cloudfunctions/dm-api --omit=dev --ignore-scripts
+npm audit --prefix cloudfunctions/dm-api --omit=dev
+npm run test:security
+npm run test:things-access
+tcb fn code update dm-api --dir cloudfunctions/dm-api --deployMode cos -e "$(node -p "require('./cloudbaserc.json').envId")"
+```
+
+After the function returns to Active, use `tcb fn code download` in a private temporary directory. Compare the handler and installed package versions with the release files and lockfile. The static site has a separate release process.
 
 ## Structure
 

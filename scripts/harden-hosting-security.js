@@ -5,10 +5,12 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const domains = ['bananabox.plus', 'www.bananabox.plus'];
-const backupPath = path.resolve(__dirname, '../output/security/hosting-before.json');
+const backupPath = path.resolve(__dirname, '../output/security/hosting-before-frame-protection.json');
 const securityHeaders = {
   'Strict-Transport-Security': 'max-age=86400',
   'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 };
 

@@ -22,6 +22,7 @@ const PERMIT_AUTH_MAX = 8;
 const ANALYTICS_TRACK_WINDOW = 60 * 60 * 1000;
 const ANALYTICS_TRACK_MAX_PER_VISITOR = 120;
 const ANALYTICS_TRACK_MAX_PER_IP = 300;
+const ANALYTICS_MAX_PER_MINUTE = 180;
 
 const VISITOR_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
@@ -42,7 +43,10 @@ const MAX_REQUEST_BODY_LENGTH = 64 * 1024;
 const MAX_PERMIT_CODE_LENGTH = 256;
 const MAX_DOCUMENT_ID_LENGTH = 128;
 
+// Per warm instance. Keep authentication budgets separate from public traffic.
+const MAX_RATE_KEYS = 12000;
 const rateLimitMap = new Map();
+let nextCleanup = 0;
 
 function sanitize(str) {
   if (typeof str !== "string") return "";
@@ -59,7 +63,7 @@ function delay(ms) {
 }
 
 function getSessionSecret() {
-  return process.env.APP_SESSION_SECRET || process.env.ADMIN_PASSWORD || "";
+  return process.env.APP_SESSION_SECRET || "";
 }
 
 function getAllowedOrigins() {
@@ -123,7 +127,7 @@ function getClientIp(event) {
     requestContext.sourceIpV4 ||
     (requestContext.http && requestContext.http.sourceIp);
 
-  if (directIp) return String(directIp);
+  if (directIp) return String(directIp).slice(0, 64);
 
   const forwardedFor = headers["x-forwarded-for"] || headers["X-Forwarded-For"] || "";
   if (forwardedFor) {
@@ -131,39 +135,45 @@ function getClientIp(event) {
       .split(",")
       .map((value) => value.trim())
       .filter(Boolean);
-    if (forwardedIps.length > 0) return forwardedIps[forwardedIps.length - 1];
+    if (forwardedIps.length > 0) return forwardedIps[forwardedIps.length - 1].slice(0, 64);
   }
 
   return "unknown";
 }
 
-function getRateLimitState(key) {
-  const now = Date.now();
-  const record = rateLimitMap.get(key);
-  if (!record || now - record.windowStart > record.windowMs) {
-    return null;
-  }
-  return record;
-}
-
 function checkRateLimit(key, windowMs, max) {
   const now = Date.now();
-  const record = getRateLimitState(key);
-
-  if (!record) {
-    rateLimitMap.set(key, { windowStart: now, count: 1, windowMs });
-    return { allowed: true, retryAfterMs: 0 };
+  if (now >= nextCleanup) {
+    nextCleanup = now + 30000;
+    for (const [id, record] of rateLimitMap) {
+      if (now >= record.expires) rateLimitMap.delete(id);
+    }
   }
-
-  if (record.count >= max) {
-    return {
-      allowed: false,
-      retryAfterMs: Math.max(0, record.windowStart + windowMs - now),
-    };
+  let record = rateLimitMap.get(key);
+  if (!record || now >= record.expires) {
+    // Do not evict pending login limits to accommodate fresh identities.
+    if (!record && rateLimitMap.size >= MAX_RATE_KEYS) {
+      return { allowed: false, retryAfterMs: nextCleanup - now };
+    }
+    record = { count: 0, expires: now + windowMs };
+    rateLimitMap.set(key, record);
   }
+  if (record.count >= max) return { allowed: false, retryAfterMs: record.expires - now };
+  record.count++;
+  return { allowed: true };
+}
 
-  record.count += 1;
-  return { allowed: true, retryAfterMs: 0 };
+function tooMany(event, gate) {
+  const response = jsonResponse(event, { error: "Rate limit exceeded" }, 429);
+  response.headers["Retry-After"] = String(Math.max(1, Math.ceil(gate.retryAfterMs / 1000)));
+  return response;
+}
+
+function limitChatReads(event, visitor, action, max, ipMax) {
+  const ip = checkRateLimit(action + ":ip:" + getClientIp(event), 60000, ipMax);
+  if (!ip.allowed) return tooMany(event, ip);
+  const session = checkRateLimit(action + ":visitor:" + visitor.visitorId, 60000, max);
+  return session.allowed ? null : tooMany(event, session);
 }
 
 function hashText(value) {
@@ -185,7 +195,7 @@ function base64urlDecode(value) {
 function signToken(payload) {
   const secret = getSessionSecret();
   if (!secret) {
-    throw new Error("Missing APP_SESSION_SECRET or ADMIN_PASSWORD");
+    throw new Error("Missing APP_SESSION_SECRET");
   }
 
   const encodedPayload = base64urlEncode(JSON.stringify(payload));
@@ -258,17 +268,24 @@ function getPermitSession(event) {
 }
 
 function parseBody(event) {
-  if (!event.body) return {};
+  if (!event.body) return { value: {} };
+  const headers = event.headers || {};
+  const mediaType = headers["content-type"] || headers["Content-Type"] || "";
+  if ((mediaType || getOrigin(event)) && !/^application\/json(?:\s*;|$)/i.test(mediaType)) {
+    return { status: 415 };
+  }
 
+  if (typeof event.body !== "string") return { status: 400 };
+  const limit = event.isBase64Encoded ? 4 * Math.ceil(MAX_REQUEST_BODY_LENGTH / 3) : MAX_REQUEST_BODY_LENGTH;
+  if (event.body.length > limit) return { status: 413 };
+  const raw = Buffer.from(event.body, event.isBase64Encoded ? "base64" : "utf8");
+  if (raw.length > MAX_REQUEST_BODY_LENGTH) return { status: 413 };
   try {
-    const raw = event.isBase64Encoded
-      ? Buffer.from(event.body, "base64").toString("utf8")
-      : event.body;
-
-    if (typeof raw !== "string" || raw.length > MAX_REQUEST_BODY_LENGTH) return {};
-    return JSON.parse(raw);
+    const value = JSON.parse(raw.toString("utf8"));
+    if (!value || typeof value !== "object" || Array.isArray(value)) return { status: 400 };
+    return { value };
   } catch {
-    return {};
+    return { status: 400 };
   }
 }
 
@@ -362,20 +379,13 @@ function parsePermitResources() {
 }
 
 function normalizeAnalyticsVisitorId(visitorId) {
-  const value = String(visitorId || "").trim();
-  if (!value || value.length > 128) return "";
-  return value.replace(/[^A-Za-z0-9_-]/g, "");
+  return typeof visitorId === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(visitorId) ? visitorId : "";
 }
 
 function normalizePagePath(pagePath) {
   const value = String(pagePath || "/").trim();
   if (!value) return "/";
   return value.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 256) || "/";
-}
-
-function normalizeSiteKey(siteKey) {
-  const value = String(siteKey || DEFAULT_SITE_KEY).trim().toLowerCase();
-  return /^[a-z0-9][a-z0-9-]{0,63}$/.test(value) ? value : "";
 }
 
 function normalizeDocumentId(value) {
@@ -394,29 +404,21 @@ async function getAnalyticsStatsDoc(siteKey) {
 }
 
 async function handleAnalyticsTrack(event) {
-  const body = parseBody(event);
+  const body = event.json;
   const visitorId = normalizeAnalyticsVisitorId(body.visitorId);
   const pagePath = normalizePagePath(body.pagePath);
-  const siteKey = normalizeSiteKey(body.siteKey);
-
-  if (!visitorId || !siteKey) {
-    return jsonResponse(event, { error: "visitorId and siteKey are required" }, 400);
+  const siteKey = DEFAULT_SITE_KEY;
+  if (!visitorId || body.siteKey !== siteKey) {
+    return jsonResponse(event, { error: "Invalid analytics request" }, 400);
   }
 
-  const visitorGate = checkRateLimit(
-    `analytics-visitor:${siteKey}:${visitorId}`,
-    ANALYTICS_TRACK_WINDOW,
-    ANALYTICS_TRACK_MAX_PER_VISITOR
-  );
-  const ipGate = checkRateLimit(
-    `analytics-ip:${siteKey}:${getClientIp(event)}`,
-    ANALYTICS_TRACK_WINDOW,
-    ANALYTICS_TRACK_MAX_PER_IP
-  );
-
-  if (!visitorGate.allowed || !ipGate.allowed) {
-    return jsonResponse(event, { error: "Rate limit exceeded" }, 429);
-  }
+  const ipGate = checkRateLimit(`analytics-ip:${getClientIp(event)}`, ANALYTICS_TRACK_WINDOW, ANALYTICS_TRACK_MAX_PER_IP);
+  if (!ipGate.allowed) return tooMany(event, ipGate);
+  // Bound DB work even when one instance sees many distinct clients.
+  const burst = checkRateLimit("analytics:instance", 60000, ANALYTICS_MAX_PER_MINUTE);
+  if (!burst.allowed) return tooMany(event, burst);
+  const visitorGate = checkRateLimit(`analytics-visitor:${visitorId}`, ANALYTICS_TRACK_WINDOW, ANALYTICS_TRACK_MAX_PER_VISITOR);
+  if (!visitorGate.allowed) return tooMany(event, visitorGate);
 
   const visitorHash = crypto
     .createHash("sha256")
@@ -481,6 +483,8 @@ async function handleAnalyticsTrack(event) {
 }
 
 async function handleVisitorSession(event) {
+  const gate = checkRateLimit("session:" + getClientIp(event), 60000, 60);
+  if (!gate.allowed) return tooMany(event, gate);
   const token = createToken(
     "visitor",
     { visitorId: crypto.randomUUID() },
@@ -495,8 +499,10 @@ async function handleCheckNickname(event) {
   if (!visitor) {
     return jsonResponse(event, { error: "Unauthorized" }, 401);
   }
+  const limited = limitChatReads(event, visitor, "nickname", 12, 180);
+  if (limited) return limited;
 
-  const body = parseBody(event);
+  const body = event.json;
   const nickname = String(body.nickname || "").trim();
 
   if (!nickname) {
@@ -522,7 +528,7 @@ async function handleSend(event) {
     return jsonResponse(event, { error: "Unauthorized" }, 401);
   }
 
-  const body = parseBody(event);
+  const body = event.json;
   const safeContent = normalizeContent(body.content);
   if (safeContent === null) {
     return jsonResponse(event, { error: "Content too long" }, 400);
@@ -543,7 +549,7 @@ async function handleSend(event) {
   );
 
   if (!visitorRate.allowed || !ipRate.allowed) {
-    return jsonResponse(event, { error: "Rate limit exceeded" }, 429);
+    return tooMany(event, visitorRate.allowed ? ipRate : visitorRate);
   }
 
   const safeName = normalizeNickname(body.nickname);
@@ -591,6 +597,8 @@ async function handlePoll(event) {
   if (!visitor) {
     return jsonResponse(event, { error: "Unauthorized" }, 401);
   }
+  const limited = limitChatReads(event, visitor, "poll", 30, 600);
+  if (limited) return limited;
 
   const convResult = await db
     .collection(CONVERSATIONS)
@@ -644,10 +652,10 @@ async function handleAdminAuth(event) {
     ADMIN_AUTH_MAX
   );
   if (!gate.allowed) {
-    return jsonResponse(event, { error: "Too many attempts" }, 429);
+    return tooMany(event, gate);
   }
 
-  const body = parseBody(event);
+  const body = event.json;
   const password = String(body.password || "");
   if (!password) {
     return jsonResponse(event, { error: "password is required" }, 400);
@@ -724,7 +732,7 @@ async function handleAdminReply(event) {
     return jsonResponse(event, { error: "Unauthorized" }, 401);
   }
 
-  const body = parseBody(event);
+  const body = event.json;
   const conversationId = normalizeDocumentId(body.conversationId);
   const safeContent = normalizeContent(body.content);
 
@@ -753,7 +761,7 @@ async function handleAdminReply(event) {
 }
 
 async function handlePermitAuth(event) {
-  const body = parseBody(event);
+  const body = event.json;
   const resource = normalizePermitResource(body.resource);
   const code = String(body.code || "").trim();
   const resources = parsePermitResources();
@@ -773,7 +781,7 @@ async function handlePermitAuth(event) {
     PERMIT_AUTH_MAX
   );
   if (!gate.allowed) {
-    return jsonResponse(event, { error: "Too many attempts" }, 429);
+    return tooMany(event, gate);
   }
 
   if (!code) {
@@ -815,6 +823,12 @@ exports.main = async (event) => {
   const method = event.httpMethod || "GET";
   const path = event.path || "";
 
+  const origin = getOrigin(event);
+  const browserOnly = path === "/analytics/track" || path === "/visitor/session";
+  if ((origin || browserOnly) && !getAllowedOrigins().includes(origin)) {
+    return jsonResponse(event, { error: "Forbidden" }, 403);
+  }
+
   if (method === "OPTIONS") {
     return jsonResponse(event, { ok: true });
   }
@@ -841,6 +855,11 @@ exports.main = async (event) => {
   }
 
   try {
+    if (method === "POST") {
+      const parsed = parseBody(event);
+      if (parsed.status) return jsonResponse(event, { error: "Invalid request body" }, parsed.status);
+      return await handler({ ...event, json: parsed.value });
+    }
     return await handler(event);
   } catch (error) {
     console.error("Handler error:", error);
