@@ -58,14 +58,21 @@ function publicationLabel(paper) {
         : `${paper.venue} · ${paper.year}`;
 }
 
+function ratingLabel(rating) {
+    return `${rating.role} · ${rating.score}/5 · ${formatDateLabel(rating.date)}`;
+}
+
 function buildObsidianMarkdown(entry) {
     const r = entry.reading;
+    const ratings = entry.ratings?.length
+        ? ['## 评分记录', ...entry.ratings.map(rating => '- ' + ratingLabel(rating))]
+        : [];
     if (r) {
         return [
             '# ' + entry.displayTitle, '', r.sourceTitle, r.authors.join(', '),
             [publicationLabel(r), r.doi && 'DOI ' + r.doi, r.arxiv && 'arXiv ' + r.arxiv].filter(Boolean).join(' · '),
             entry.original_url, '收录于 ' + formatDateLabel(entry.date), '',
-            r.intro, ...(r.body || []).map(line => line.replace(/^##/, '## ')), '', '## 原始笔记', entry.content
+            r.intro, ...(r.body || []).map(line => line.replace(/^##/, '## ')), '', '## 研究笔记', entry.content, ...ratings
         ].join('\n\n');
     }
     const lines = [
@@ -81,7 +88,7 @@ function buildObsidianMarkdown(entry) {
         lines.push(`- 原文链接：${entry.original_url}`);
     }
 
-    lines.push('', entry.content || '');
+    lines.push('', entry.content || '', ...ratings);
     return lines.join('\n').trim();
 }
 
@@ -285,21 +292,20 @@ function readingSections(root, entry) {
         else add('p',line,'story-text');
     }
 
-    const isStar = entry.file_name === '角色打星汇总';
     const groups = new Map();
     const evidence = [];
     const headings = original.filter(n => /^H[12]$/.test(n.nodeName) && sectionName(n.textContent));
-    const headingPattern = headings.length < 2 && !isStar ? /^H[123]$/ : /^H[12]$/;
+    const headingPattern = headings.length < 2 ? /^H[123]$/ : /^H[12]$/;
     let target = evidence;
     for (const node of original) {
         if (headingPattern.test(node.nodeName)) {
             const heading = node.textContent.trim();
-            const name = isStar ? heading : sectionName(heading);
+            const name = sectionName(heading);
             if (name) {
                 if (!groups.has(name)) groups.set(name, []);
                 target = groups.get(name);
                 // Keep descriptive subheads, skip boilerplate repeated by the disclosure.
-                if (isStar || !/[：:—]/.test(heading) || /^(?:对你课题|问题identifi)/.test(cleanSectionLabel(heading))) continue;
+                if (!/[：:—]/.test(heading) || /^(?:对你课题|问题identifi)/.test(cleanSectionLabel(heading))) continue;
             } else if (/^(?:事实核对|核验|附[录：:]|采集|元数据|基本信息|自检|评分|参考|原文链接|引用|文献|来源|综合评分|综合评价|[五六]维|可追踪)/.test(cleanSectionLabel(heading))) {
                 target = evidence;
             }
@@ -314,9 +320,27 @@ function readingSections(root, entry) {
         details.append(label, ...nodes);
     };
     const order = ['研究结果','主要观点','研究方法','局限与质疑','价值与不足','读后思考','研究问题','研究背景','相关研究'];
-    add('h2', isStar ? '评分记录' : '研究笔记', 'note-title');
-    for (const name of isStar ? groups.keys() : order) fold(name, groups.get(name));
+    add('h2', '研究笔记', 'note-title');
+    for (const name of order) fold(name, groups.get(name));
     fold(groups.size ? '出处与核对记录' : '完整笔记', evidence);
+}
+
+function renderRatings(root, entry) {
+    if (!entry.ratings?.length) return;
+    const details = document.createElement('details');
+    details.className = 'note-fold';
+    const summary = document.createElement('summary');
+    summary.textContent = '评分记录';
+    details.append(summary);
+    for (const rating of entry.ratings) {
+        const p = document.createElement('p');
+        const link = document.createElement('a');
+        link.href = encodeURIComponent(rating.role) + '.html#entry-' + rating.index;
+        link.textContent = '查看评分笔记';
+        p.append(ratingLabel(rating) + ' · ', link);
+        details.append(p);
+    }
+    root.append(details);
 }
 (function initDetailPage() {
     const url = new URL(window.location.href);
@@ -724,6 +748,7 @@ function readingSections(root, entry) {
         articleRoot.innerHTML = DOMPurify.sanitize(marked.parse(entry.content, { breaks: entry.session_type === 'daily', gfm: true }));
         removeDuplicateLeadHeading(entry);
         readingSections(articleRoot,entry);
+        renderRatings(articleRoot,entry);
         cleanReading(articleRoot);
         articleTitle.textContent = entry.displayTitle;
         renderCitation(entry);
