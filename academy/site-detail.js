@@ -384,13 +384,16 @@ function readingSections(root, entry) {
     const lens = url.searchParams.get('lens');
     state.lens = lens && entries.some(entry => entry.lenses?.includes(lens)) ? lens : '';
     const requestedFilter = url.searchParams.get('filter');
-    const requestedSearch = normalizeSearchText(url.searchParams.get('search') || '');
+    function setQuery(raw) {
+        // A date-only search should not match a different day's mention in the text.
+        const value = raw.trim();
+        state.day = /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+        state.query = normalizeSearchText(value);
+    }
+    setQuery(url.searchParams.get('search') || '');
     const requestedDateRange = url.searchParams.get('dateRange') || '';
     if (requestedFilter && FILTERS.some((filter) => filter.id === requestedFilter)) {
         state.filter = requestedFilter;
-    }
-    if (requestedSearch) {
-        state.query = requestedSearch;
     }
 
     entries.forEach((entry, index) => {
@@ -476,6 +479,7 @@ function readingSections(root, entry) {
 
     function matchesScope(entry) {
         if (state.lens && !entry.lenses?.includes(state.lens)) return false;
+        if (state.day) return entry.date.slice(0, 10) === state.day && matchesDateRange(entry);
         if (state.query && !state.query.split(' ').every(token => entry.searchText.includes(token))) return false;
         return matchesDateRange(entry);
     }
@@ -598,7 +602,8 @@ function readingSections(root, entry) {
     });
 
     function clearFilters() {
-        state.query = state.dateRange = state.lens = '';
+        setQuery('');
+        state.dateRange = state.lens = '';
         state.filter = 'all';
         filterInput.value = '';
     }
@@ -787,7 +792,7 @@ function readingSections(root, entry) {
             handleFilterInput();
         });
         function handleFilterInput() {
-            state.query = normalizeSearchText(filterInput.value);
+            setQuery(filterInput.value);
             refreshResults();
         }
         filterInput.addEventListener('input', function () {
