@@ -670,6 +670,11 @@ async function handleAdminAuth(event) {
   return jsonResponse(event, { ok: true, token, expiresInMs: ADMIN_TOKEN_TTL_MS });
 }
 
+async function conversationExists(conversationId) {
+  const result = await db.collection(CONVERSATIONS).doc(conversationId).get();
+  return Boolean(result.data && result.data.length > 0);
+}
+
 async function handleAdminConversations(event) {
   const admin = getAdminSession(event);
   if (!admin) {
@@ -703,6 +708,10 @@ async function handleAdminMessages(event) {
   const safeConversationId = normalizeDocumentId(conversationId);
   if (!safeConversationId) {
     return jsonResponse(event, { error: "conversationId is required" }, 400);
+  }
+
+  if (!(await conversationExists(safeConversationId))) {
+    return jsonResponse(event, { error: "Conversation not found" }, 404);
   }
 
   await db.collection(CONVERSATIONS).doc(safeConversationId).update({
@@ -741,6 +750,10 @@ async function handleAdminReply(event) {
   }
   if (!conversationId || !safeContent) {
     return jsonResponse(event, { error: "conversationId and content are required" }, 400);
+  }
+
+  if (!(await conversationExists(conversationId))) {
+    return jsonResponse(event, { error: "Conversation not found" }, 404);
   }
 
   const now = Date.now();
