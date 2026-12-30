@@ -7,6 +7,30 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
 
+test('visitor footer adds historical UV once and keeps the CloudBase count raw', async () => {
+  const script = new vm.Script(fs.readFileSync(path.resolve(__dirname, '../Assets/js/analytics.js'), 'utf8'));
+  const counter = { textContent: '-', dataset: {} };
+  const window = { location: { pathname: '/' } };
+  async function visit(uv) {
+    script.runInNewContext({
+      window,
+      document: { readyState: 'complete', getElementById: () => counter },
+      fetch: async () => ({ ok: true, json: async () => ({ uv, pv: 56 }) })
+    });
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  for (const uv of [null, -1, '19', 1.5, Number.MAX_SAFE_INTEGER]) {
+    await visit(uv);
+    assert.equal(counter.textContent, '-');
+  }
+  for (const [uv, total] of [[0, '3131'], [19, '3150'], [19, '3150'], [20, '3151']]) {
+    await visit(uv);
+    assert.equal(counter.textContent, total);
+    assert.equal(counter.dataset.selfHostedUv, String(uv));
+    assert.equal(window.__selfHostedAnalytics.siteUv, uv);
+  }
+});
+
 test('both builds compact only shipped site scripts and keep their public API', t => {
   const scripts = require('../package.json').scripts;
   for (const [key, directory] of [['postbuild', 'dist'], ['postbuild:cloudbase', '.cloudbase-deploy']]) {

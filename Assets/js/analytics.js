@@ -5,6 +5,8 @@
     var VISITOR_STORAGE_KEY = 'site_analytics_visitor_id';
     var SITE_KEY = 'personal-homepage';
     var COUNT_ELEMENT_ID = 'busuanzi_value_site_uv';
+    // Busuanzi UV on 2026-12-27. Apply only to the footer, never to CloudBase data.
+    var HISTORICAL_UV = 3131;
 
     function canUseStorage() {
         try {
@@ -38,7 +40,9 @@
     function displayCount(count) {
         var el = document.getElementById(COUNT_ELEMENT_ID);
         if (!el || !Number.isSafeInteger(count) || count < 0) return;
-        el.textContent = String(count);
+        var total = HISTORICAL_UV + count;
+        if (!Number.isSafeInteger(total)) return;
+        el.textContent = String(total);
         el.dataset.analyticsSource = 'cloudbase';
         el.dataset.selfHostedUv = String(count);
         window.__selfHostedAnalytics = { siteUv: count, updatedAt: Date.now() };
