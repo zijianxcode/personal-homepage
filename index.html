@@ -24,8 +24,8 @@
     <link rel="preload" href="Assets/fonts/inter-v21-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="Assets/css/fonts.css?v=1">
 
-    <link rel="stylesheet" href="Assets/css/style.css?v=20260907-warm-paper">
-    <link rel="stylesheet" href="Assets/css/dm-chat.css?v=20260329-eva-coming-soon">
+    <link rel="stylesheet" href="Assets/css/style.css?v=icp-footer">
+    <link rel="stylesheet" href="Assets/css/ai-chat.css?v=chat-1">
 </head>
 
 <body data-lang="en">
@@ -53,8 +53,9 @@
                 <button class="lang-btn" data-lang="cn">CN</button>
             </div>
             <a href="#work" class="brand-name" data-tab="work">zijian</a>
-            <button class="dm-nav-btn" id="dm-nav-btn" aria-label="Private Message">
-                <img src="Assets/img/chat-bubble.svg" alt="" class="dm-nav-icon" />
+            <button id="chat-launcher" type="button" aria-label="Chat with Zijian" title="Chat with Zijian"
+                    aria-haspopup="dialog" aria-controls="zijian-chat" aria-expanded="false">
+                <img src="Assets/img/chat-bubble.svg" alt="" width="18" height="18" />
             </button>
         </div>
     </header>
@@ -434,15 +435,48 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
-        <span id="copyright">zijian © 2026</span>
+        <div class="footer-identity">
+            <span id="copyright">zijian © 2026</span>
+            <a class="icp-link" lang="zh-CN" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026010688号-1</a>
+        </div>
         <span class="visitor-count">Visitors: <span id="busuanzi_value_site_uv">-</span></span>
     </footer>
 
-    <script src="Assets/js/config.js" defer></script>
+    <aside id="zijian-chat" role="dialog" aria-labelledby="chat-heading" hidden>
+        <div class="zc-top">
+            <div>
+                <h2 id="chat-heading">Chat with <em>Zijian</em></h2>
+                <p class="zc-mode" role="status"></p>
+            </div>
+            <button type="button" class="zc-reset" hidden>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+            <button type="button" class="zc-close">
+                <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="zc-scroll">
+            <section class="zc-start">
+                <p class="zc-intro"></p>
+                <div class="zc-questions"></div>
+            </section>
+            <section class="zc-log" role="log" aria-live="polite"></section>
+        </div>
+        <div class="zc-compose">
+            <form class="zc-form">
+                <textarea rows="1" maxlength="500" required></textarea>
+                <button type="submit" class="zc-submit" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <script src="Assets/js/config.js?v=chat-1" defer></script>
     <script src="Assets/js/analytics.js?v=20261227-first-party" defer></script>
     <script src="Assets/js/permit-modal.js?v=20260413-things-multi-resource" defer></script>
     <script src="Assets/js/script.js?v=1.8.0" defer></script>
-    <script src="Assets/js/dm-chat.js" defer></script>
+    <script src="Assets/js/ai-chat.js?v=chat-1" defer></script>
 </body>
 
 </html>

@@ -18,6 +18,18 @@
         "THINGS_PERMIT_CODE": "{{env.THINGS_PERMIT_CODE}}",
         "THINGS_CONTENT_JSON": "{{env.THINGS_CONTENT_JSON}}"
       }
+    },
+    {
+      "name": "ai-chat",
+      "dir": "cloudfunctions/ai-chat",
+      "type": "HTTP",
+      "memorySize": 256,
+      "installDependency": false,
+      "runtime": "Nodejs24.11",
+      "timeout": 30,
+      "envVariables": {
+        "GLM_API_KEY": "{{env.GLM_API_KEY}}"
+      }
     }
   ]
 }

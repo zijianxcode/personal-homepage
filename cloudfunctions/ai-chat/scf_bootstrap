@@ -1,0 +1,5 @@
+#!/bin/bash
+if [ -x /var/lang/node24/bin/node ]; then
+  exec /var/lang/node24/bin/node index.js
+fi
+exec node index.js
