@@ -30,34 +30,36 @@
     75% { transform: rotate(1deg); }
 }
 
+:root { --chat-width: 352px; }
+
 #zijian-chat {
     --paper: #111110;
     --ink: #f6f5f0;
     --sub: #a5a59f;
-    --rule: #363634;
-    --field: #1c1c1a;
-    --inset: 26px;
+    --rule: #2b2b29;
+    --field: #1a1a19;
+    --inset: 20px;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --close-gutter: calc(var(--inset) - 10px);
-    --radius: 18px;
+    --close-gutter: calc(var(--inset) - 14px);
+    --radius: 14px;
     position: fixed;
     z-index: 800;
     top: var(--chat-top);
     /* Align the close control with the launcher, including the panel border. */
     right: calc(var(--launcher-right) - var(--close-gutter) - 1px);
-    width: min(444px, 46vw);
-    height: 580px;
+    width: var(--chat-width);
+    height: 464px;
     max-height: calc(100dvh - var(--chat-top) - 20px);
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: var(--radius);
-    box-shadow: 0 16px 64px #0005;
+    box-shadow: 0 12px 36px #0004;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     isolation: isolate;
-    font: 400 15px/1.65 var(--sans);
+    font: 400 14px/1.6 var(--sans);
     /* Reveal from the top without stretching text. Leave room for the shadow. */
     clip-path: inset(0 -90px -90px);
     transition: clip-path .28s cubic-bezier(.22,.76,.25,1), opacity .2s ease, display .28s allow-discrete;
@@ -80,9 +82,9 @@ body.light-theme > #zijian-chat {
     --paper: #faf8f2;
     --ink: #201f1c;
     --sub: #6a6861;
-    --rule: #d8d5ca;
+    --rule: #dfdcd2;
     --field: #eeebe2;
-    box-shadow: 0 20px 64px #44371920;
+    box-shadow: 0 12px 36px #4437191a;
 }
 #zijian-chat[hidden], #zijian-chat [hidden] { display: none; }
 #zijian-chat button {
@@ -102,8 +104,8 @@ body.light-theme > #zijian-chat {
 }
 #zijian-chat :is(button, a):focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
 #zijian-chat svg {
-    width: 21px;
-    height: 21px;
+    width: 17px;
+    height: 17px;
     stroke: currentColor;
     stroke-width: 1.6;
     fill: none;
@@ -112,24 +114,27 @@ body.light-theme > #zijian-chat {
     flex: none;
 }
 .zc-top {
-    padding: 23px var(--close-gutter) 16px var(--inset);
+    padding: 18px var(--close-gutter) 0 var(--inset);
     display: flex;
     align-items: flex-start;
 }
 .zc-top > div { margin-right: auto; }
 #chat-heading {
-    font: 400 clamp(22px, 2.3vw, 28px)/1.32 var(--font);
-    letter-spacing: -.04em;
+    font: 400 20px/26px var(--font);
+    letter-spacing: -.03em;
 }
 .zc-mode {
-    min-height: 18px;
-    margin-top: 5px;
+    margin-top: 3px;
     color: var(--sub);
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 16px;
 }
-#zijian-chat .zc-top button { border-radius: 50%; margin-top: -4px; }
-#zijian-chat .zc-top button:is(:hover, :active) { background: var(--rule); }
+#zijian-chat .zc-top button {
+    margin-top: -9px;
+    color: var(--sub);
+    border-radius: 50%;
+}
+#zijian-chat .zc-top button:is(:hover, :active) { color: var(--ink); }
 .zc-scroll {
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -138,12 +143,10 @@ body.light-theme > #zijian-chat {
     scrollbar-width: thin;
     scrollbar-color: var(--rule) transparent;
 }
-@media (min-width: 769px) {
-    #zijian-chat:has(.zc-start:not([hidden])) {
-        height: auto;
-    }
-    .zc-scroll:has(.zc-start:not([hidden])) { flex: 0 1 auto; }
+#zijian-chat:has(.zc-start:not([hidden])) { height: auto; }
+.zc-scroll:has(.zc-start:not([hidden])) { flex: 0 1 auto; }
 
+@media (min-width: 769px) {
     /* Full-width project rows have empty space beside each title. A tap there should
        dismiss chat without following the link underneath. */
     body:has(#zijian-chat:not([hidden])) .work-item { pointer-events: none; }
@@ -153,48 +156,47 @@ body.light-theme > #zijian-chat {
     }
 }
 .zc-intro {
-    padding: 10px var(--inset) 24px;
-    text-wrap: pretty;
-    white-space: pre-line;
-    font: 400 17px/1.65 var(--font);
+    padding: 16px var(--inset) 12px;
+    font: 400 14px/1.5 var(--font);
     letter-spacing: -.01em;
+    text-wrap: balance;
 }
-[data-lang="cn"] .zc-intro { font-family: var(--sans); line-height: 1.75; }
+[data-lang="cn"] .zc-intro { font-family: var(--sans); }
 .zc-questions { margin: 0 var(--inset); }
 #zijian-chat .zc-questions button {
     width: 100%;
-    min-height: 53px;
+    min-height: 40px;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     text-align: left;
-    padding: 11px 0;
+    padding: 7px 0;
     border-top: 1px solid var(--rule);
     line-height: 1.5;
-    font-size: 14px;
+    font-size: 13px;
 }
 #zijian-chat .zc-questions button:is(:hover, :active) { color: var(--sub); }
 #zijian-chat .zc-questions svg, #zijian-chat .zc-link svg {
-    width: 17px;
-    height: 17px;
+    width: 14px;
+    height: 14px;
     color: var(--sub);
-    transition: transform .24s;
+    transition: transform .2s;
 }
 #zijian-chat .zc-questions button:is(:hover, :focus-visible, :active) svg { transform: translateX(3px); }
-.zc-compose { flex: none; padding: 17px calc(var(--inset) - 6px) 20px; }
+.zc-compose { flex: none; padding: 12px 16px 16px; }
 .zc-form {
-    border-radius: 13px;
+    border-radius: 10px;
     display: flex;
     align-items: flex-end;
     gap: 8px;
     color: var(--ink);
     background: var(--field);
     border: 1px solid var(--rule);
-    padding: 5px 5px 5px 15px;
+    padding-left: 12px;
     transition: border-color .2s;
 }
-.zc-form:focus-within { border-color: var(--sub); }
+.zc-form:focus-within { border-color: color-mix(in srgb, var(--rule), var(--sub) 42%); }
 .zc-form textarea {
-    font: 400 16px/24px var(--sans);
+    font: 400 14px/24px var(--sans);
     color: inherit;
     flex: 1;
     min-width: 0;
@@ -210,26 +212,27 @@ body.light-theme > #zijian-chat {
 }
 .zc-form textarea::placeholder { color: var(--sub); }
 #zijian-chat .zc-submit { position: relative; border-radius: 50%; color: var(--paper); }
-.zc-submit::before { content: ''; position: absolute; inset: 3px; background: var(--ink); border-radius: 50%; }
-.zc-submit:disabled { opacity: .46; cursor: default !important; }
+.zc-submit::before { content: ''; position: absolute; inset: 8px; background: var(--ink); border-radius: 50%; }
+#zijian-chat .zc-submit:disabled { color: var(--sub); cursor: default; }
+.zc-submit:disabled::before { background: var(--rule); }
 .zc-submit:enabled:is(:hover, :active) { opacity: .8; }
 .zc-submit svg { position: relative; }
 #zijian-chat .zc-submit.is-busy svg { display: none; }
-.zc-submit.is-busy::after { content: ''; width: 12px; height: 12px; border-radius: 2px; background: currentColor; position: relative; }
+.zc-submit.is-busy::after { content: ''; width: 10px; height: 10px; border-radius: 2px; background: currentColor; position: relative; }
 .zc-log { margin: 0 var(--inset); }
-.zc-log:not(:empty) { border-top: 1px solid var(--rule); padding: 20px 0 4px; }
+.zc-log:not(:empty) { padding: 16px 0 4px; }
 .zc-ask, .zc-result p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .zc-ask {
     margin-left: auto;
     width: fit-content;
     max-width: 88%;
     background: var(--field);
-    border-radius: 16px 16px 3px 16px;
-    padding: 9px 15px;
+    border-radius: 12px 12px 3px 12px;
+    padding: 7px 12px;
 }
-.zc-result { margin-top: 19px; }
-.zc-result + .zc-ask { margin-top: 26px; }
-.zc-result p { line-height: 1.85; }
+.zc-result { margin-top: 14px; }
+.zc-result + .zc-ask { margin-top: 20px; }
+.zc-result p { line-height: 1.7; }
 .zc-result small { display: block; margin-top: 7px; color: var(--sub); font-size: 12px; }
 .zc-result p:empty::after {
     content: '···';
@@ -242,42 +245,46 @@ body.light-theme > #zijian-chat {
 .zc-link {
     display: flex;
     align-items: center;
-    gap: 14px;
-    min-height: 48px;
-    padding: 11px 0;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 0;
     border-top: 1px solid var(--rule);
     line-height: 1.5;
     font-size: 14px;
     overflow-wrap: anywhere;
 }
-.zc-link:first-of-type { margin-top: 17px; }
-.zc-link img { width: 76px; height: 54px; border-radius: 5px; flex: none; object-fit: cover; }
+.zc-link:first-of-type { margin-top: 12px; }
+.zc-link img { width: 54px; height: 38px; border-radius: 5px; flex: none; object-fit: cover; }
 .zc-link svg { margin-left: auto; }
 #zijian-chat .zc-retry { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 960px) { #zijian-chat { width: 400px; } }
+@media (pointer: coarse), (max-width: 768px) {
+    #zijian-chat .zc-questions button { min-height: 44px; font-size: 14px; }
+    .zc-form textarea { font-size: 16px; }
+}
 @media (max-width: 768px) {
+    #zijian-chat { max-height: var(--chat-height); }
+    .zc-compose { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
+    html.zc-open body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: #0007;
+    }
+}
+@media (max-width: 480px) {
     #zijian-chat {
-        --inset: clamp(19px, 6vw, 36px);
         --close-gutter: var(--launcher-right);
-        --radius: 0px;
-        border-width: 1px 0 0;
+        --radius: 0 0 14px 14px;
+        border-width: 1px 0;
         right: 0;
         width: 100%;
-        height: var(--chat-height);
-        max-height: none;
     }
-    #chat-heading { font-size: clamp(21px, 6vw, 28px); }
-    .zc-compose { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
-    .zc-start { padding-top: clamp(10px, 5vh, 46px); }
-    .zc-intro { font-size: 18px; padding-bottom: 36px; }
-    #zijian-chat .zc-questions button { min-height: 57px; }
 }
-@media (max-height: 710px) {
-    .zc-top { padding-top: 15px; padding-bottom: 12px; }
-    .zc-start { padding-top: 0; }
-    .zc-intro { padding-block: 10px 14px; font-size: 16px; }
-    #zijian-chat .zc-questions button { min-height: 46px; }
-    .zc-compose { padding-top: 10px; }
+@media (max-height: 500px) {
+    .zc-top { padding-top: 12px; }
+    .zc-intro { padding-block: 10px; }
+    .zc-compose { padding-block: 8px max(env(safe-area-inset-bottom), 8px); }
 }
 @media (prefers-reduced-motion: reduce) {
     #chat-launcher, #chat-launcher img, #zijian-chat, #zijian-chat * { animation: none !important; transition: none !important; }
@@ -287,7 +294,7 @@ html.zc-open, html.zc-open body { overflow: hidden; }
 /* Leave the introduction visible beside the open dialog. */
 @media (min-width: 769px) and (max-width: 1439px) {
     body:has(#zijian-chat:not([hidden])) .work-hero {
-        padding-right: calc(min(444px, 46vw) + 3vw + 36px);
+        padding-right: calc(var(--chat-width) + 76px);
     }
     body:has(#zijian-chat:not([hidden])) .work-hero .hero-bio {
         font-size: clamp(18px, 1.84vw, 24px);
@@ -298,7 +305,6 @@ html.zc-open, html.zc-open body { overflow: hidden; }
     body:has(#zijian-chat:not([hidden])) .hero-bio br { display: none; }
 }
 @media (min-width: 769px) and (max-width: 960px) {
-    body:has(#zijian-chat:not([hidden])) .work-hero { padding-right: 454px; }
     body:has(#zijian-chat:not([hidden])) :is(.work-hero,.work-list) { padding-left: 32px; }
 }
 @media (max-width: 740px) {
@@ -318,6 +324,8 @@ html.zc-open, html.zc-open body { overflow: hidden; }
     .site-header .nav-links { gap: 13px; }
 }
 @media (max-width: 355px) {
+    #zijian-chat { --inset: 14px; }
+    .zc-compose { padding-inline: 12px; }
     .site-header .nav-links { gap: 8px; }
     .site-header .nav-right { gap: 0; }
     .site-header .lang-btn { min-width: 28px; padding-inline: 3px; }

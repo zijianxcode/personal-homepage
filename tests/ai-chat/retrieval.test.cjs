@@ -13,7 +13,7 @@ test("starter questions select real projects, papers and biography in both langu
   for (const [cn, en, url, words] of [
     ["第一次来，推荐我玩哪件作品？", "Which project should I try first?", "/pattern-generator/", /ZJ Pattern Studio/],
     ["如何把文字变成织物？", "How can I turn letters into textiles?", "/vibe-fiber/", /Vibe Fiber/],
-    ["子健研究过 AI 如何影响设计吗？", "How does AI change the way designers work?", "https://www.frontiersin.org/", /IEEE/],
+    ["子健研究过 AI 如何影响设计吗？", "How is AI changing design work?", "https://www.frontiersin.org/", /IEEE/],
     ["从网易到广美，他做过什么？", "What did Zijian do at NetEase and GAFA?", "/#info", /2026/]
   ]) {
     for (const message of [cn, en]) {

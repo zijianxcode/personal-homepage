@@ -26,7 +26,7 @@
     const examples = [
         ['第一次来，推荐我玩哪件作品？', 'Which project should I try first?'],
         ['如何把文字变成织物？', 'How can I turn letters into textiles?'],
-        ['子健研究过 AI 如何影响设计吗？', 'How does AI change the way designers work?'],
+        ['子健研究过 AI 如何影响设计吗？', 'How is AI changing design work?'],
         ['从网易到广美，他做过什么？', 'What did Zijian do at NetEase and GAFA?']
     ];
 
@@ -71,8 +71,8 @@
         input.placeholder = t('想了解什么？', 'Ask about Zijian…');
         input.setAttribute('aria-label', t('输入问题', 'Your question'));
         log.setAttribute('aria-label', t('对话记录', 'Conversation'));
-        select('.zc-intro').textContent = t('你好，想从哪里认识子健？\n可以先问问他的作品、课程或研究。',
-            'Curious about Zijian’s work? Ask about his projects, teaching or research.');
+        select('.zc-intro').textContent = t('想了解子健的作品、教学还是研究？',
+            'Ask about projects, teaching or research.');
         questions.replaceChildren();
         for (const pair of examples) {
             const button = document.createElement('button');
