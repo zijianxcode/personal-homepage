@@ -118,6 +118,12 @@ tcb service create --function ai-chat --service-path /ai-chat
 
 Use the regional gateway URL returned by `service create` in the homepage config and its connection policy. The existing `/dm-api` stays on its previous domain. For later code-only updates use `tcb fn code update ai-chat --dir cloudfunctions/ai-chat` to retain the function configuration. Run `npm run verify:chat` before publishing the static site. It checks CORS and sends two public starter questions to the live service, checking that the model answers with the expected source links.
 
+### Course configuration checks
+
+Run `npm run check:courses` with the global CloudBase CLI 3.x signed in. This read-only check verifies that `/dm-api` routes to the expected active function and validates its course configuration. It runs before `npm run deploy` uploads files and as part of `npm run verify:production`. Run it again after updating the API or its environment. A failed lookup blocks the release. Check CloudBase access before assuming any data is missing.
+
+Keep the six courses in `PERMIT_RESOURCES_JSON`. Compact JSON and base64-encoded JSON are supported. The legacy Digital & Experience variables also work when the map omits `things`. Keep real codes and links outside Git. When deliberately removing materials, review the minimum item counts in `scripts/check-course-config.js` and the test fixtures together. CI uses fictional data and needs no production access.
+
 ### Updating the API
 
 The gateway keeps the public path `/dm-api` and forwards to the `dm-api-node24` event function on Node.js 24.11. The source directory remains `cloudfunctions/dm-api`. Update the active function by name without changing the public URL.
