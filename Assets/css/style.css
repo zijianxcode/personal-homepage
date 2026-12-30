@@ -1306,6 +1306,28 @@ textarea:focus-visible {
     align-items: center;
 }
 
+.footer-identity {
+    display: grid;
+    justify-items: start;
+}
+
+.footer-identity + .visitor-count {
+    align-self: flex-start;
+}
+
+.icp-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+}
+
+.icp-link:hover,
+.icp-link:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .visitor-count {
     color: var(--text-muted);
     font-weight: 400;

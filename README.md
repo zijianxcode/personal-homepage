@@ -103,6 +103,14 @@ Root safety rule:
 - The API throttles traffic per warm function instance. Counters expire in memory and are independent across instances. Keep the session signing key separate from the admin password.
 - Both production builds use Terser to shorten local identifiers and remove development comments in `Assets/js`. They preserve global APIs and license comments, skip source maps and leave repository sources readable. Treat this as a small obstacle to casual copying. Keep all sensitive operations on the server.
 
+### Chat with Zijian
+
+The header bubble opens a bilingual guide to the public portfolio. The browser keeps the conversation in memory. Each question sends up to six recent messages to the chat service. The function uses only the curated material in `cloudfunctions/ai-chat/knowledge/public.json` for retrieval. Keep private course resources and personal data out of that file. If generation fails, the interface falls back to matching public entries.
+
+Run `npm run test:chat` and `npm run preview:chat` with Node.js 22.21 or later. For model replies, put `GLM_API_KEY` in the ignored `.env.local` file. Without a key the preview uses retrieval only.
+
+The CloudBase HTTP function `ai-chat` has its own credentials and a 30-second timeout. The gateway sends `/ai-chat` to this function. The static build contains only the browser client. For the initial deployment, supply `GLM_API_KEY` through the deployment environment and run `tcb fn deploy ai-chat --httpFn --dir cloudfunctions/ai-chat --path /ai-chat`. For later code-only updates use `tcb fn code update ai-chat --dir cloudfunctions/ai-chat` to retain the function configuration. Verify OPTIONS, GET and a complete POST event stream from the site origin before publishing the static site.
+
 ### Updating the API
 
 The gateway keeps the public path `/dm-api` and forwards to the `dm-api-node24` event function on Node.js 24.11. The source directory remains `cloudfunctions/dm-api`. Update the active function by name without changing the public URL.

@@ -30,6 +30,9 @@ jobs:
       - name: Check API access boundaries
         run: npm run test:security
 
+      - name: Check homepage chat
+        run: npm run test:chat
+
       - name: Check production JavaScript
         run: |
           npm ci --ignore-scripts --no-audit --no-fund

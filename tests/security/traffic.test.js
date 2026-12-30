@@ -161,6 +161,10 @@ test('the homepage keeps its public route while the event function uses Node.js 
   assert.equal(config.handler, 'index.main');
   assert.equal(config.memorySize, 256);
   assert.equal(config.timeout, 10);
-  assert.ok(read('Assets/js/config.js').includes('.service.tcloudbase.com/dm-api\''));
+  const window = { location: { hostname: 'bananabox.plus' } };
+  vm.runInNewContext(read('Assets/js/config.js'), { window });
+  const gateway = 'https://' + JSON.parse(read('cloudbaserc.json')).envId + '.service.tcloudbase.com';
+  assert.equal(window.APP_CONFIG.apiBase, gateway + '/dm-api');
+  assert.equal(window.APP_CONFIG.chatEndpoint, gateway + '/ai-chat');
   assert.ok(!read('cloudfunctions/dm-api/scf_bootstrap').includes('node18'));
 });

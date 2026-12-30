@@ -1,0 +1,137 @@
+[
+  {
+    "id": "pattern", "group": "work", "url": "/pattern-generator/", "image": "/Assets/img/zj-pattern-cover-bw.webp",
+    "title": "ZJ Pattern Studio", "tags": "图案工作室 拼贴 平铺 重复图案 图案生成器 纹样 动态图案 pattern generator tile repeat shapes",
+    "cn": "打开 ZJ Pattern Studio，选一个图形，试着只改「旋转」或「错行」。同一个元素在整张网格上重复，改一点角度，整幅图案就会变。切到「动画」还能看它翻转或漂移。",
+    "en": "Open ZJ Pattern Studio and pick a shape. Change just Rotation or Stagger and watch one small adjustment ripple across the grid. Switch to Motion to make the pattern flip or drift.",
+    "more": "可导出 SVG、PNG 和视频。 Exports include SVG, PNG and video."
+  },
+  {
+    "id": "type", "group": "work", "url": "/typeblast/", "image": "/Assets/img/typeblast-cover.png",
+    "title": "TypeBlast", "tags": "打字 英文 键盘 爆炸 连击 字母 typing keyboard type blast letters",
+    "cn": "试试 TypeBlast。跟着画面敲出英文字母，字母会炸开，连续打对还能累积连击。它是对 SABUM 原作的打字交互复刻，可切换日间和夜间模式。",
+    "en": "Try TypeBlast. Type the English letters on screen to make them burst, then keep the combo going. It’s a study of SABUM’s original typing interaction, with day and night modes."
+  },
+  {
+    "id": "field", "group": "work", "url": "/field-camo/", "image": "/Assets/img/field-camo-cover-640.webp",
+    "title": "FIELD", "tags": "迷彩 照片 图片取色 轮廓 立方体 伪装 camouflage camo cube contour",
+    "cn": "在 FIELD 里选一张照片，它会提取颜色和轮廓，生成能连续拼接的迷彩图案。可以把图案铺在一组圆角立方体上看转角处的效果，再导出 PNG 或 SVG。",
+    "en": "Give FIELD a photo. It turns the colors and contours into a seamless camouflage pattern. Preview how the pattern wraps around a stack of rounded cubes, then export a PNG or SVG."
+  },
+  {
+    "id": "poster", "group": "work", "url": "/grid-poster/", "image": "/Assets/img/grid-poster-cover.png",
+    "title": "Grid Poster", "tags": "网格海报 字体 排版 版式 网格设计 poster grid layout",
+    "cn": "Grid Poster 是一件网格海报排版工具。可以换一套网格，比较同一段文字在不同版面上的疏密，再导出 PNG 或 SVG。",
+    "en": "Grid Poster lets you lay out type on a grid. Try the same text in two different layouts to see how the spacing changes, then export a PNG or SVG."
+  },
+  {
+    "id": "music", "group": "work", "url": "/far-from-here/", "image": "/Assets/img/far-from-here-cover.png",
+    "title": "Far From Here", "tags": "音乐 声音 打击垫 搓碟 图形 音乐可视化 乐器 节奏 music dj pads sound audio rhythm",
+    "cn": "Far From Here 把一件三维雕塑和对应的二维图形放在一起。可以比较它们的形状，再用打击垫触发不同的声音切片，试着敲出一段节奏。",
+    "en": "Far From Here pairs a 3D sculpture with its 2D graphic. Compare the two shapes, then use the pads to trigger audio clips and play a rhythm."
+  },
+  {
+    "id": "fiber", "group": "work", "url": "/vibe-fiber/", "image": "/Assets/img/vibe-fiber-cover.gif",
+    "title": "Vibe Fiber", "tags": "织字 织物 毛线 纺织 编织 针织 织图 织造 织布 文字变成织物 毛衣 机织 布料 织品 织出 织成 织进 纱线 织纹 fiber fibre fabric textile textiles weave weaving woven knit knitting knitted yarn cloth",
+    "cn": "打开 Vibe Fiber，在「织字」里输入你的名字，展开「织物」，选「针织嵌花」或「机织提花」，再点「播放织造」。用同一个字试两遍，就能比较两种工艺下笔画边缘的差别。",
+    "en": "Open Vibe Fiber and type your name in the lettering view (织字). Under Fabric (织物), choose intarsia knitting or jacquard weaving and press 播放织造 to play the animation. Try both with the same letter and compare its edges.",
+    "more": "可自定义纱线颜色。「织图」支持设置花样针数、行数和每 10 cm 的密度，下载织图。 Yarn colors are adjustable. The chart editor supports stitch and row counts, gauge per 10 cm and chart downloads."
+  },
+  {
+    "id": "effect", "group": "work", "url": "/projects/effecter/", "title": "Effecter",
+    "tags": "特效 图像效果 照片特效 抠图 主体分割 图片处理 人像 滤镜 effects filter photo image mask segmentation",
+    "cn": "Effecter 可以用 AI 分离照片主体，再给图像加动态特效。上传一张主体清楚的照片，试试在 23 种效果之间切换，选好画面后可以导出 PNG。",
+    "en": "Effecter uses AI to isolate the subject of a photo. Upload an image with a clear subject, try the 23 animated effects and export a frame as a PNG."
+  },
+  {
+    "id": "ice", "group": "work", "url": "/card-freeze/", "title": "Card Freeze",
+    "tags": "结冰 冰冻 冰块 卡片 碎裂 锤子 冻结 ice freezing hammer shatter",
+    "cn": "Card Freeze 是一个 WebGL 结冰实验。看卡片逐渐结冰，再用锤子敲碎冰面，观察连续变化的冰层如何突然裂开。",
+    "en": "Card Freeze is a WebGL experiment. Watch a card freeze over, then use the hammer to shatter the ice."
+  },
+  {
+    "id": "kinetic", "group": "work", "url": "/projects/kinetic-typography-clock.html", "title": "Kinetic Typography Clock",
+    "tags": "动态排版时钟 弹簧 文字时钟 字体时钟 二维 kinetic typography spring 2d canvas",
+    "cn": "Kinetic Typography Clock 是一只用二维 Canvas 绘制的动态排版时钟。移动鼠标，看看钟面上的数字怎样在弹簧作用下偏移、回弹。",
+    "en": "Kinetic Typography Clock draws its dial on a 2D canvas. Move your pointer across the numerals to see how they shift and spring back."
+  },
+  {
+    "id": "floating", "group": "work", "url": "/projects/floating-clock.html", "title": "Floating Clock",
+    "tags": "浮动时钟 漂浮 物理碰撞 三维时钟 3d physics floating collision three.js webgl",
+    "cn": "Floating Clock 是一只用 Three.js 和 WebGL 做的三维时钟。可以观察物体漂浮、碰撞，点击画面还能换主题。",
+    "en": "Floating Clock uses Three.js and WebGL to simulate objects floating and colliding in 3D. Click the scene to switch themes."
+  },
+  {
+    "id": "aigc", "group": "paper", "url": "https://ieeexplore.ieee.org/abstract/document/10990232",
+    "title": "IEEE · 2025", "tags": "AIGC 用户需求 设计实践 设计内容 变革 设计流程 工作流演进 revolutionizing design content workflows challenges",
+    "cn": "2025 年的 IEEE 论文讨论了 AI 生成内容怎样改变设计实践，重点是用户的需求、设计师遇到的挑战，以及设计流程怎样变化。",
+    "en": "The 2025 IEEE paper looks at how AI-generated content changes design practice, including user needs, the challenges designers face and shifts in their workflows."
+  },
+  {
+    "id": "brief", "group": "paper", "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1404647/full",
+    "title": "Frontiers in Artificial Intelligence · 2024", "tags": "设计需求文档 设计简报 企业 UX 设计师 人机协作 需求书 briefs brief enterprise ux",
+    "cn": "2024 年的 Frontiers 论文聚焦企业 UX 设计师写需求文档这个环节，研究 AI 能怎样协助设计师起草设计简报。",
+    "en": "The 2024 Frontiers paper focuses on one task in enterprise UX design. It explores how AI can help designers draft a design brief."
+  },
+  {
+    "id": "watch", "group": "paper", "url": "https://link.springer.com/chapter/10.1007/978-3-319-20898-5_57",
+    "title": "International Conference on HCI · 2015", "tags": "智能手表 智能手机 传统手表 田野研究 smartwatch watches watch field study smartphone",
+    "cn": "2015 年的 HCI 会议论文把传统手表和智能手机放在一起做田野研究，观察人们平时怎么使用它们，再讨论这些行为对智能手表设计的启发。",
+    "en": "The 2015 HCI field study looked at everyday use of traditional watches and smartphones to inform the design of smartwatches."
+  },
+  {
+    "id": "media", "group": "paper", "url": "/research.html", "title": "HCI Korea · 2025",
+    "tags": "数字多媒体 整合 生成式工具 multimedia workflow integration digital media",
+    "cn": "2025 年的 HCI Korea 会议论文研究如何把生成式 AI 工具融入数字多媒体工作流。主页列出了论文题目和出处，未附全文链接。",
+    "en": "The 2025 HCI Korea paper studies how generative AI tools fit into digital multimedia workflows. The research page lists the citation without a full-text link."
+  },
+  {
+    "id": "ugc", "group": "paper", "url": "/research.html", "title": "HCI Korea · 2024",
+    "tags": "用户生成内容 创作者 UGC creators user-generated creator",
+    "cn": "2024 年的 HCI Korea 会议论文讨论生成式 AI 对不同类型的用户生成内容（UGC）创作者有什么影响。主页可以查到论文题目和出处。",
+    "en": "The 2024 HCI Korea paper asks how generative AI affects different groups of user-generated content creators. The research page lists the citation."
+  },
+  {
+    "id": "profile", "group": "bio", "url": "/#info", "title": "Info",
+    "tags": "朱子健 子健 简介 教师 老师 教书 讲师 广美 交互体验 个人背景 介绍 zijian zhu biography profile teacher lecturer guangzhou academy fine arts",
+    "cn": "朱子健是广州美术学院工业设计学院的交互设计讲师，曾在网易做产品和游戏的用户体验设计。他的主页可以看到两条线索，一条是文字、图形与材料的互动实验，另一条是 AI 怎样进入设计工作。",
+    "en": "Zijian Zhu teaches interaction design at the Guangzhou Academy of Fine Arts. He previously worked on product and game UX at NetEase. His site brings together experiments with type, graphics and materials alongside research on AI in design."
+  },
+  {
+    "id": "career", "group": "bio", "url": "/#info", "title": "Info · Experience",
+    "tags": "经历 职业 履历 工作 网易 杭州研究院 网易考拉 网易云音乐 数帆 七鱼 云商 UEDC 宁波银行 职涯 路径 career experience netease hangzhou work jobs kaola background",
+    "cn": "2015–2019 年，子健在网易杭州研究院做信息架构与交互设计，参与过网易考拉、网易云音乐等产品。2019–2022 年，他转到网易游戏，做过《一梦江湖》的商店改版和《梦幻西游》的老玩家召回。2022 年他在广美任特聘讲师，2026 年起在工业设计学院教交互设计。",
+    "en": "From 2015 to 2019, Zijian worked on information architecture and UX at NetEase in Hangzhou, with projects including Kaola and Cloud Music. At NetEase Games from 2019 to 2022, he worked on in-game stores and returning-player experiences. He was a guest lecturer at the Guangzhou Academy of Fine Arts in 2022 and began teaching interaction design there in 2026.",
+    "more": "企业产品项目包括网易数帆、七鱼、云商。 Enterprise projects included NetEase Shufan, Qiyu and Yunshang."
+  },
+  {
+    "id": "games", "group": "bio", "url": "/#info", "title": "Info · NetEase Games",
+    "tags": "网易游戏 游戏设计 互娱 哈利波特 一梦江湖 楚留香 梦幻西游 天谕 商店系统 召回 游戏产品 netease games game design harry potter",
+    "cn": "子健在网易游戏做过《梦幻西游》的老玩家召回和炼金系统优化、《哈利波特》的老玩家召回、《一梦江湖》的商店系统升级，以及《天谕》的拉新和首充设计。",
+    "en": "At NetEase Games, Zijian worked on returning-player features for Fantasy Westward Journey and Harry Potter, a store redesign for 一梦江湖, and new-player acquisition and first purchases for Revelation Mobile."
+  },
+  {
+    "id": "edu", "group": "bio", "url": "/#info", "title": "Info · Education",
+    "tags": "学历 教育 求学 本科 硕士 博士 国民大学 弘益大学 智能体验设计 毕业 学校 专业 韩国 degrees phd mfa bfa study studied education university hongik kookmin doctorate",
+    "cn": "子健在弘益大学读视觉设计本科（2008–2011），随后在国民大学读交互设计硕士（2013–2015）和智能体验设计博士（2023–2025）。",
+    "en": "Zijian studied visual design at Hongik University (BFA, 2008–2011), then interaction design (MFA, 2013–2015) and intelligent experience design (PhD, 2023–2025) at Kookmin University."
+  },
+  {
+    "id": "early", "group": "bio", "url": "/#info", "title": "Info · Early work",
+    "tags": "早期 品牌设计 平面设计 书籍装帧 深圳 鼎典 typographic branding advertising graphic design early",
+    "cn": "在进网易之前，子健曾在 Typographic. 做书籍装帧、广告和品牌设计（2011–2012），之后在深圳鼎典品牌设计做平面设计（2012–2013）。",
+    "en": "Before NetEase, Zijian worked on books, advertising and branding at Typographic. (2011–2012), then in graphic design at Shenzhen Dingdian Brand Design (2012–2013)."
+  },
+  {
+    "id": "academy", "group": "reading", "url": "/academy/", "title": "咒术研究所", "titleEn": "Jujutsu Research Institute",
+    "tags": "咒术研究所 论文解读 论文排行 高星论文 研究所 学术阅读 jujutsu reading collection rankings",
+    "cn": "「咒术研究所」收录人工智能、交互和设计领域的论文。可以先看研究发现，再读方法和局限。想找子健自己的论文，另看 Research 页。",
+    "en": "The Jujutsu Research Institute collects papers about AI, interaction and design. Its reading notes start with findings, then cover methods and limitations. Zijian’s own papers are listed separately under Research."
+  },
+  { "id": "agent", "group": "course", "title": "体验与智能产品创新", "titleEn": "UX & Design Innovation", "tags": "智能体 agent design 智能产品", "month": 9 },
+  { "id": "brand", "group": "course", "title": "文化品牌创新", "titleEn": "Cultural Brand Innovation", "tags": "文化品牌 BX", "month": 9 },
+  { "id": "form", "group": "course", "title": "构成与形式", "titleEn": "Composition and Form", "tags": "构成 形式", "month": 9 },
+  { "id": "hci", "group": "course", "title": "人机交互与原型设计", "titleEn": "Human-Computer Interaction & Prototyping", "tags": "原型设计 hci prototyping prototype", "month": 5 },
+  { "id": "ai-course", "group": "course", "title": "人工智能与创新设计", "titleEn": "AI & Innovative Design", "tags": "ai systems 人工智能课程 创新设计", "month": 4 },
+  { "id": "digital", "group": "course", "title": "数字与体验", "titleEn": "Digital & Experience", "tags": "数字体验 time things", "month": 3 }
+]
