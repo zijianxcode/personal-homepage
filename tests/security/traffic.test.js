@@ -165,6 +165,7 @@ test('the homepage keeps its public route while the event function uses Node.js 
   vm.runInNewContext(read('Assets/js/config.js'), { window });
   const gateway = 'https://' + JSON.parse(read('cloudbaserc.json')).envId + '.service.tcloudbase.com';
   assert.equal(window.APP_CONFIG.apiBase, gateway + '/dm-api');
-  assert.equal(window.APP_CONFIG.chatEndpoint, gateway + '/ai-chat');
+  assert.equal(window.APP_CONFIG.chatEndpoint, 'https://homepage-1gthisc4771d43ac-1256690240.ap-shanghai.app.tcloudbase.com/ai-chat');
+  assert.ok(read('index.html').match(/connect-src [^";]*/)[0].includes(window.APP_CONFIG.chatEndpoint));
   assert.ok(!read('cloudfunctions/dm-api/scf_bootstrap').includes('node18'));
 });

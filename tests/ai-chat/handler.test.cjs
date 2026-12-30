@@ -194,3 +194,20 @@ test("retrieval failures never expose server details", async () => {
   assert.equal(res.events[0].type, "error");
   assert.doesNotMatch(res.body, /sensitive/);
 });
+
+test("transient provider overload is retried once but quota failures fall back immediately", async () => {
+  for (const code of ["1305", "quota"]) {
+    let calls = 0;
+    const run = handler({
+      getKey: () => "mock",
+      fetchImpl: async () => {
+        if (++calls === 1) return Response.json({ error: { code } }, { status: 429 });
+        return stream(['data: {"choices":[{"delta":{"content":"Recovered"}}]}', "data: [DONE]"]);
+      }
+    });
+    const res = await request(run);
+    assert.equal(calls, code === "1305" ? 2 : 1);
+    assert.equal(res.events.some(event => event.mode === "fallback"), code !== "1305");
+    assert.equal(res.events.at(-1).type, "done");
+  }
+});

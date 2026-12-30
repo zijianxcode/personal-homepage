@@ -81,7 +81,7 @@ function systemPrompt(lang, context) {
 }
 
 async function streamGLM({ fetchImpl, apiKey, input, context, signal, send }) {
-  const response = await fetchImpl(GLM_ENDPOINT, {
+  const request = () => fetchImpl(GLM_ENDPOINT, {
     method: "POST",
     headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -95,6 +95,15 @@ async function streamGLM({ fetchImpl, apiKey, input, context, signal, send }) {
     }),
     signal
   });
+  let response = await request();
+  // A busy model can recover quickly. Never retry a quota error or a partial stream.
+  if (response.status === 429) {
+    const failure = await response.json().catch(() => null);
+    if (String(failure?.error?.code) !== "1305") throw new Error("Model unavailable");
+    console.warn("Chat model busy (1305), retrying once");
+    await sleep(1200, undefined, { signal });
+    response = await request();
+  }
   if (!response.ok || !response.body) {
     await response.body?.cancel();
     throw new Error("Model unavailable");

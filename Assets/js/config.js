@@ -6,9 +6,8 @@
     'use strict';
 
     const local = ['localhost', '127.0.0.1'].includes(window.location?.hostname);
-    const gateway = local ? '' : 'https://homepage-1gthisc4771d43ac.service.tcloudbase.com';
     window.APP_CONFIG = {
-        chatEndpoint: gateway + '/ai-chat',
-        apiBase: gateway + '/dm-api'
+        chatEndpoint: local ? '/ai-chat' : 'https://homepage-1gthisc4771d43ac-1256690240.ap-shanghai.app.tcloudbase.com/ai-chat',
+        apiBase: local ? '/dm-api' : 'https://homepage-1gthisc4771d43ac.service.tcloudbase.com/dm-api'
     };
 })();
