@@ -109,7 +109,14 @@ The header bubble opens a bilingual guide to the public portfolio. The browser k
 
 Run `npm run test:chat` and `npm run preview:chat` with Node.js 22.21 or later. For model replies, put `GLM_API_KEY` in the ignored `.env.local` file. Without a key the preview uses retrieval only.
 
-The CloudBase HTTP function `ai-chat` has its own credentials and a 30-second timeout. The gateway sends `/ai-chat` to this function. The static build contains only the browser client. For the initial deployment, supply `GLM_API_KEY` through the deployment environment and run `tcb fn deploy ai-chat --httpFn --dir cloudfunctions/ai-chat --path /ai-chat`. For later code-only updates use `tcb fn code update ai-chat --dir cloudfunctions/ai-chat` to retain the function configuration. Verify OPTIONS, GET and a complete POST event stream from the site origin before publishing the static site.
+The CloudBase HTTP function `ai-chat` has its own credentials and a 30-second timeout. The gateway sends `/ai-chat` to this function. The static build contains only the browser client. For the initial deployment, supply `GLM_API_KEY` through the deployment environment. Deploy the function and then create the route separately so CloudBase detects the HTTP function type.
+
+```bash
+tcb fn deploy ai-chat --httpFn --dir cloudfunctions/ai-chat
+tcb service create --function ai-chat --service-path /ai-chat
+```
+
+Use the regional gateway URL returned by `service create` in the homepage config and its connection policy. The existing `/dm-api` stays on its previous domain. For later code-only updates use `tcb fn code update ai-chat --dir cloudfunctions/ai-chat` to retain the function configuration. Run `npm run verify:chat` before publishing the static site. It checks CORS and sends two public starter questions to the live service, checking that the model answers with the expected source links.
 
 ### Updating the API
 
